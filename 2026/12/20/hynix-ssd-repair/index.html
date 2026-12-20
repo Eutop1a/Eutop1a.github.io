@@ -1,0 +1,275 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>花了 54 块钱，重新读到了四年前的那块 SSD · Eutop1a</title>
+  <meta name="description" content="花了 54 块钱，重新读到了四年前的那块 SSD · 记录逆向工程、编程与生活。">
+  <link rel="canonical" href="https://eutop1a.github.io/2026/12/20/hynix-ssd-repair/">
+  <link rel="icon" type="image/svg+xml" href="/cat.svg">
+  <script>try{document.documentElement.dataset.mode=localStorage.getItem('ember-mode')||'light'}catch{}</script>
+  <link rel="stylesheet" href="/ember.css">
+  <script defer src="/ember.js"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body id="top">
+  <header class="shell bar">
+    <a class="brand" href="/"><img src="/cat.svg" alt="" width="35" height="35">Eutop1a</a>
+    <nav id="nav" aria-label="主导航">
+      
+        <a href="/" >首页</a>
+      
+        <a href="/archives/" >归档</a>
+      
+        <a href="/categories/" >分类</a>
+      
+        <a href="/tags/" >标签</a>
+      
+        <a href="/links/" >友链</a>
+      
+        <a href="/about/" >关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button id="search" aria-label="搜索文章" title="搜索文章 (/)"><svg class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
+</button>
+      <button id="mode" aria-label="切换明暗模式"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.8A9 9 0 0 1 10.2 3.2a9 9 0 1 0 10.6 10.6Z"/></svg>
+<svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
+      <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+    </div>
+  </header>
+  <main class="shell"><article>
+  <h1>花了 54 块钱，重新读到了四年前的那块 SSD</h1>
+  <div class="meta">
+    <time>2026.12.20</time>
+    <a href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a>
+    <a href="/tags/SSD/"># SSD</a><a href="/tags/Windows/"># Windows</a><a href="/tags/NTFS/"># NTFS</a>
+  </div>
+  
+    <details class="outline">
+      <summary>文章目录</summary>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E4%BA%8B%E5%BE%97%E4%BB%8E%E4%B8%80%E6%AC%A1%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F%E8%AF%B4%E8%B5%B7"><span class="toc-text">这事得从一次重装系统说起</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#15-39%EF%BC%8C%E4%B8%89%E5%9D%97%E7%9B%98%E4%B8%80%E8%B5%B7%E4%BB%8E%E7%9C%BC%E5%89%8D%E6%B6%88%E5%A4%B1"><span class="toc-text">15:39，三块盘一起从眼前消失</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%88%86%E5%8D%8A%E9%92%9F%EF%BC%8C9-236-%E6%9D%A1%E5%90%8C%E4%B8%80%E7%A7%8D%E9%94%99%E8%AF%AF"><span class="toc-text">十分半钟，9,236 条同一种错误</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#15-48%EF%BC%8C%E6%89%93%E4%B8%8D%E5%BC%80-F-%E7%9B%98%EF%BC%8C%E5%8D%B4%E8%83%BD%E8%AF%BB%E5%88%B0-NTFS"><span class="toc-text">15:48，打不开 F 盘，却能读到 NTFS</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#15-50%EF%BC%8C%E6%97%A7-F-%E7%9B%98%E9%80%80%E5%9C%BA"><span class="toc-text">15:50，旧 F 盘退场</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E7%9C%8B%E8%A7%81-E-%E7%9B%98%E4%BA%86%EF%BC%8C%E6%95%A2%E5%BE%80%E9%87%8C%E9%9D%A2%E5%AD%98%E4%B8%9C%E8%A5%BF%E5%90%97%EF%BC%9F"><span class="toc-text">能看见 E 盘了，敢往里面存东西吗？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9A%E5%86%99%E8%BF%9B%E5%8E%BB%E7%9A%84%E4%B8%9C%E8%A5%BF%EF%BC%8C%E8%AF%BB%E5%87%BA%E6%9D%A5%E8%BF%98%E4%B8%80%E6%A0%B7%E5%90%97%EF%BC%9F"><span class="toc-text">刚写进去的东西，读出来还一样吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B0%E5%BB%BA%E7%9A%84%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E8%BF%98%E6%9C%89%E6%B2%A1%E6%9C%89%E6%8A%A5%E9%94%99%EF%BC%9F"><span class="toc-text">新建的文件系统还有没有报错？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BD%AF%E4%BB%B6%E4%B8%80%E7%9B%B4%E6%98%BE%E7%A4%BA-Realtek%EF%BC%9F"><span class="toc-text">为什么软件一直显示 Realtek？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B4%E7%9B%98%E5%86%99%E6%BB%A1%E5%86%8D%E8%AF%BB%E5%9B%9E%E6%9D%A5%E5%91%A2%EF%BC%9F"><span class="toc-text">整盘写满再读回来呢？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%80%E4%BB%A5%EF%BC%8C%E5%9B%9B%E5%B9%B4%E5%89%8D%E7%9C%9F%E6%98%AF%E6%88%91%E6%8A%8A%E5%AE%83%E6%A0%BC%E5%9D%8F%E4%BA%86%E5%90%97%EF%BC%9F"><span class="toc-text">所以，四年前真是我把它格坏了吗？</span></a></li></ol>
+    </details>
+  
+  
+  <div class="prose"><p>昨天，我把一块闲置了四年的海力士装进了新买的硬盘盒。盒子花了 54 块钱。</p>
+<p>插上之前，我想的是，最坏也就是认不出来，白花 54 块钱。插上之后，打开「此电脑」，原来好好的 C 盘和 D 盘也看不见了。</p>
+<p>好家伙，拿一块坏盘来修，怎么还搭进去两块？</p>
+<span id="more"></span>
+
+<h2 id="这事得从一次重装系统说起"><a href="#这事得从一次重装系统说起" class="headerlink" title="这事得从一次重装系统说起"></a>这事得从一次重装系统说起</h2><p>2021 年 7 月 10 日，我收到了自己的天选 2。笔记本出厂带了一块 512 GB 的海力士，用了一年多，就被我拆下来了。</p>
+<p>2022 年下半年，我进 PE 重装 Windows 11。印象里，那天把原来的分区折腾了个遍，连标着「系统」和「MSR（保留）」的两个小分区也动了。系统没装上，重启之后，连华硕的 Logo 都没等到。</p>
+<p>把海力士拆掉，电脑又能开机了。后来换了致态。那块拆下来的海力士也试过接 USB，没用起来，就一直放着。</p>
+<p>这四年里，我对这件事的总结一直很简短：<strong>重装系统，把硬盘格坏了。</strong></p>
+<p>昨天修完再回头看，这句话里能确定的，其实只有我重装过系统。</p>
+<h2 id="15-39，三块盘一起从眼前消失"><a href="#15-39，三块盘一起从眼前消失" class="headerlink" title="15:39，三块盘一起从眼前消失"></a>15:39，三块盘一起从眼前消失</h2><p>这次买的是 ITGZ 的硬盘盒。先让电脑从内置盘正常启动，等进了 Windows，再把海力士接到 USB 上。这样就算它还会拖住开机，至少能先看看系统怎么报错。</p>
+<p>结果卡住的地方挪到了桌面。资源管理器迟迟列不出磁盘，PowerShell 和 WMI 的常规磁盘查询也在等。DiskPart 倒是打出了版本号，接下来就没什么动静了。</p>
+<p>当时我让 Codex 帮忙排查，反复交代的只有一件事：<strong>两块 1 TB 的别动，只有外接的 512 GB 可以清空。</strong></p>
+<table>
+<thead>
+<tr>
+<th>当时的设备</th>
+<th>连接方式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>梵想 S690，1 TB</td>
+<td>内置</td>
+<td>C 盘，正在运行的系统</td>
+</tr>
+<tr>
+<td>致态 TiPlus5000，1 TB</td>
+<td>内置</td>
+<td>D 盘，日常数据</td>
+</tr>
+<tr>
+<td>海力士，512 GB</td>
+<td>USB 硬盘盒</td>
+<td>这次要处理的旧盘</td>
+</tr>
+</tbody></table>
+<p>这个表里我特意没给最后一行填盘符。旧盘上有七个分区，其中一个约 158 MiB 的小分区拿到了 E，原来约 456.29 GiB 的大分区拿到了 F。修完以后，同一个字母 E 又分给了新建的卷。</p>
+<p>要是把「E 盘」当成从头到尾都指同一个东西，后面的日志就越看越糊涂。</p>
+<blockquote>
+<p>我已经放弃了旧盘上的数据，才同意做写入测试和重建分区。要是里面还有唯一一份照片或者代码，到这里我就会停下，先考虑保全原盘。后面的操作会覆盖数据，不能拿来救文件。</p>
+</blockquote>
+<h2 id="十分半钟，9-236-条同一种错误"><a href="#十分半钟，9-236-条同一种错误" class="headerlink" title="十分半钟，9,236 条同一种错误"></a>十分半钟，9,236 条同一种错误</h2><p>昨天忙着等磁盘列表出来，没顾上数系统到底报了多少次错。今天翻出 Windows 的「系统」日志，按 15:39 到 15:51 这个时间窗口重新统计了一遍。</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th align="right">事件 ID</th>
+<th align="right">条数</th>
+<th>记录的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ntfs</td>
+<td align="right">55</td>
+<td align="right">9,236</td>
+<td>文件系统结构损坏</td>
+</tr>
+<tr>
+<td>Ntfs</td>
+<td align="right">50</td>
+<td align="right">18,472</td>
+<td>延迟写入失败</td>
+</tr>
+<tr>
+<td>Application Popup</td>
+<td align="right">26</td>
+<td align="right">10,059</td>
+<td>应用程序弹窗事件</td>
+</tr>
+<tr>
+<td>Service Control Manager</td>
+<td align="right">7011</td>
+<td align="right">7</td>
+<td>服务响应超时</td>
+</tr>
+</tbody></table>
+<p>前三项加起来是 37,767 条。这里面有弹窗记录，也有重复报错。真正让我弄明白旧盘出了什么问题的，是其中一条事件 55。</p>
+<blockquote>
+<p>在卷 F: 上的文件系统结构中发现了损坏。主文件表（MFT）包含损坏的文件记录。文件参考编号为 0x1000000000018。文件名为“&lt;无法确定文件名&gt;”。</p>
+</blockquote>
+<p>第一条出现在 15:39:47，最后一条是 15:50:20，中间只隔了 10 分 33 秒。抽查首尾记录，连文件参考编号都一样。</p>
+<p>以前学 PE 文件格式时，我经常把文件里的偏移和加载后的内存地址弄混。这次也有点像，得先分清楚自己在看哪一层。</p>
+<ul>
+<li><strong>GPT 分区表</strong>告诉系统这块盘分成了几段，每段从哪儿开始。</li>
+<li><strong>NTFS</strong> 管理其中一个卷。它的主文件表 MFT 保存文件和目录的记录，文件名、属性以及数据存放位置等信息都和它有关。</li>
+<li><strong>SSD 本身</strong>接收的是对某些逻辑地址的读写请求。读出一串字节，和 Windows 能把它解释成一条完整的文件记录，是两件事。</li>
+</ul>
+<p>所以，同一条记录反复读不通，就能留下成千上万条事件。拿 9,236 去算坏了多少个文件，甚至多少颗闪存，显然都算不出来。</p>
+<p>那 C、D 盘呢？打开「此电脑」时，资源管理器要汇总多个卷的名称、容量和剩余空间。一个卷的查询迟迟不返回，整张列表就可能一起等着。旧 F 卷退出之后，另外两块盘也重新显示了。这个解释和现场现象对得上。至于当时究竟是哪一次请求卡住了，没有进程跟踪记录，没法再往下断言。</p>
+<h2 id="15-48，打不开-F-盘，却能读到-NTFS"><a href="#15-48，打不开-F-盘，却能读到-NTFS" class="headerlink" title="15:48，打不开 F 盘，却能读到 NTFS"></a>15:48，打不开 F 盘，却能读到 NTFS</h2><p>我最喜欢的是这次排查里的这一小段日志。把输出里的偏移量和耗时整理了一下，每次只读 64 KiB。</p>
+<table>
+<thead>
+<tr>
+<th>从哪里读</th>
+<th align="right">字节偏移</th>
+<th align="right">记录耗时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>盘头</td>
+<td align="right">0</td>
+<td align="right">1 ms</td>
+</tr>
+<tr>
+<td>旧 F 卷起点</td>
+<td align="right">290,455,552</td>
+<td align="right">1 ms</td>
+</tr>
+<tr>
+<td>256 GiB 处</td>
+<td align="right">274,877,906,944</td>
+<td align="right">不足 1 ms</td>
+</tr>
+<tr>
+<td>盘尾最后 64 KiB</td>
+<td align="right">512,110,125,056</td>
+<td align="right">2 ms</td>
+</tr>
+</tbody></table>
+<p>四次都有返回。第二次还读到了熟悉的几个字符。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">read 290455552</span><br><span class="line">65536 0.001 b&#x27;NTFS    &#x27;</span><br></pre></td></tr></table></figure>
+
+<p>同一块盘，等 Windows 打开目录，半天没反应。绕过目录，让它交出这个位置的 65,536 个字节，一毫秒就回来了。</p>
+<p>这里读到的 NTFS 只是卷开头的标记。它还在，和后面的 MFT 有损坏完全可以同时成立。反过来，四个位置都能读，也只够说明这四次请求成功了。</p>
+<p>随后又做了一次小范围写入和回读，比对结果是 <code>True</code>。到这里，总算有了一个继续折腾的理由：<strong>旧卷已经没打算留，盘本身至少还有一部分空间能写进去，也能原样读回来。</strong></p>
+<h2 id="15-50，旧-F-盘退场"><a href="#15-50，旧-F-盘退场" class="headerlink" title="15:50，旧 F 盘退场"></a>15:50，旧 F 盘退场</h2><p>接下来原本打算用 DiskPart 重建分区。现场记录里，尝试打开 F 卷的日志停在了 <code>opening F</code>，另一份日志的最后一行是 <code>Diskpart result 1</code>。常规操作没走完，单凭这个返回值也说不清失败在哪一步。</p>
+<p>于是换了条路。先重新核对 USB 连接、512,110,190,592 字节的设备容量，以及盘头和盘尾两份 GPT 的磁盘标识。确认是同一块目标盘之后，才从物理盘这一层清掉旧布局，先处理盘尾，再处理盘头，最后通知 Windows 刷新。</p>
+<p>GPT 在盘尾还留着一份备份，这就是日志里会出现两次清除记录的原因。旧分区表之前还能读出七个分区，没有证据说明它本身一定坏了。放弃这套布局，是因为我已经决定把整块盘重新当空盘用。</p>
+<p>刷新后，Windows 把磁盘的分区样式显示为 RAW。那一刻最直观的变化，是磁盘管理终于有反应了。</p>
+<p>之后重新初始化 GPT，创建数据分区，格式化成 NTFS，卷标取了个毫无想象力的名字，<code>SSD512</code>。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">15:50:20  旧 F 卷最后一次记录 NTFS 事件 55</span><br><span class="line">15:50:50  Windows 报告新 E 卷健康</span><br><span class="line">15:50:51  格式化日志结束</span><br></pre></td></tr></table></figure>
+
+<p>前后只隔了 31 秒。新卷用的是新建的主文件表，系统不用再去读原来那条坏记录了。至此，我多了一个约 477 GiB 的空白 E 盘。四年前的 Windows 和旧文件都没回来，清除分区布局也不等于安全擦除了整盘数据。</p>
+<h2 id="能看见-E-盘了，敢往里面存东西吗？"><a href="#能看见-E-盘了，敢往里面存东西吗？" class="headerlink" title="能看见 E 盘了，敢往里面存东西吗？"></a>能看见 E 盘了，敢往里面存东西吗？</h2><p>我把这个问题拆成了几个小问题，挨个去试。</p>
+<h3 id="刚写进去的东西，读出来还一样吗？"><a href="#刚写进去的东西，读出来还一样吗？" class="headerlink" title="刚写进去的东西，读出来还一样吗？"></a>刚写进去的东西，读出来还一样吗？</h3><p>先写 1 GiB 随机数据，按每块 4 MiB 分成 256 块。写入时记下各块的 SHA-256 摘要，回读时绕过 Windows 文件数据缓存，再逐块比对。</p>
+<p>写入用了 8.13 秒，回读校验用了 3.27 秒。256 块全部一致。这里还算上了生成随机数据和计算摘要的时间，拿它当硬盘跑分就不太合适了。</p>
+<h3 id="新建的文件系统还有没有报错？"><a href="#新建的文件系统还有没有报错？" class="headerlink" title="新建的文件系统还有没有报错？"></a>新建的文件系统还有没有报错？</h3><p>15:56 左右，对 E 盘做了一次只读 CHKDSK。文件记录、索引和安全描述符检查完成，返回码为 0。</p>
+<p>这回答了新卷的文件系统状态。至于整块盘每个位置都能不能读回来，还得单独测。</p>
+<h3 id="为什么软件一直显示-Realtek？"><a href="#为什么软件一直显示-Realtek？" class="headerlink" title="为什么软件一直显示 Realtek？"></a>为什么软件一直显示 Realtek？</h3><p>我买的是海力士，监控软件里先看到的却是 Realtek RTL9210。翻了下硬盘盒的资料才对上，RTL9210 是盒子里的 USB 转 NVMe 桥接芯片。最初那份 Windows 可靠性查询里，温度显示 0，通电时间还是空的。</p>
+<p>15:57:01，通过桥接芯片读到 SSD 自己的 NVMe 健康日志，这才认出了老朋友。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当时的读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>型号、固件</td>
+<td>SK hynix HFM512GD3JX013N，41000C20</td>
+</tr>
+<tr>
+<td>通电时间</td>
+<td>2,263 小时</td>
+</tr>
+<tr>
+<td>不安全关机</td>
+<td>78 次</td>
+</tr>
+<tr>
+<td>严重警告</td>
+<td>0</td>
+</tr>
+<tr>
+<td>可用备用空间、已用寿命</td>
+<td>100%、0%</td>
+</tr>
+<tr>
+<td>介质与数据完整性错误</td>
+<td>0</td>
+</tr>
+<tr>
+<td>错误日志条目</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p>这里最容易看走眼的就是那几个零。介质错误是 0，错误日志里仍然有 3 个条目。已用寿命显示 0%，也不能给这块盘开一张往后几年都没问题的保证书。</p>
+<h3 id="整盘写满再读回来呢？"><a href="#整盘写满再读回来呢？" class="headerlink" title="整盘写满再读回来呢？"></a>整盘写满再读回来呢？</h3><p>这一项没做完。</p>
+<p>15:57:02 开始往新卷里连续写测试文件，计划留出 512 MiB 空间，把其余可用空间写满，最后一条进度停在 16:01:37。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">16:01:37 9084 60968 14.9 % 264.1 MiB/s</span><br></pre></td></tr></table></figure>
+
+<p>日志里的两个整数是已经写完的块数和计划写入的总块数。每块 8 MiB，9,084 块折合约 71 GiB。温度从 29°C 升到 40°C。</p>
+<p><strong>写入进度只到 14.9%。</strong> 整盘写入还没结束，更没有完成整盘回读。前面那次比对通过的 1 GiB，不能替剩下的空间作证。</p>
+<h2 id="所以，四年前真是我把它格坏了吗？"><a href="#所以，四年前真是我把它格坏了吗？" class="headerlink" title="所以，四年前真是我把它格坏了吗？"></a>所以，四年前真是我把它格坏了吗？</h2><p>到今天我也不知道。</p>
+<p>那两个一直让我耿耿于怀的小分区，一个是 EFI 系统分区，存放启动文件，另一个是微软保留分区 MSR。删掉引导文件可以解释为什么 Windows 起不来。可当年连华硕 Logo 都看不到，发生得比进入 Windows 还早。</p>
+<p>也许是安装中断留下了不一致的文件系统，也许是盘先出了问题，重装时才暴露出来。主板在识别 NVMe 设备时一直等不到响应，也是一种可能。四年前的安装日志没留下，这次又隔着一个 USB 硬盘盒，谁也没法替当年的 M.2 插槽作证。</p>
+<p>真要把它装回天选 2，我还欠它几项测试。把整盘写完、逐块读回来，断电放一阵再校验，最后装回原槽，冷启动几次，看看那个熟悉的 Logo 能不能每次都出现。</p>
+<p>昨天折腾完，我还是决定先把它收起来。重要文件暂时不会只在这块盘上留一份。</p>
+<p>四年前收起来的时候，我觉得它已经坏透了。这次收起来，倒是知道下次该从哪儿接着测了。</p>
+<p>那 54 块钱，花得还挺值。</p>
+<hr>
+<p><em>记录依据为 2026 年 12 月 19 日的 Windows 系统事件、物理盘探测、分区重建、格式化和读写校验记录。2022 年的部分按记忆整理。</em></p>
+<p>延伸阅读：<a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-cn/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions?view=windows-11">微软的 UEFI&#x2F;GPT 分区说明</a> · <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/fileio/master-file-table">NTFS 主文件表</a> · <a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/chkdsk">CHKDSK 参数与返回值</a></p>
+</div>
+  <div class="neighbors">
+    <a href="/2024/01/22/vim-command/">← Vim 常用命令</a>
+    
+  </div>
+  
+    <button id="comments" data-settings="{&#34;appId&#34;:&#34;6pUwop9tNFxd6Q6rYe3f1kQs-MdYXbMMI&#34;,&#34;appKey&#34;:&#34;hDKkIoSEagPcJCUvmd3oI6Sh&#34;,&#34;placeholder&#34;:&#34;说点什么吧&#34;,&#34;avatar&#34;:&#34;retro&#34;,&#34;serverURLs&#34;:&#34;&#34;,&#34;lang&#34;:&#34;zh-CN&#34;,&#34;pageSize&#34;:10}">展开评论 ↓</button>
+    <div id="valine"></div>
+  
+</article>
+</main>
+  <footer class="shell">
+    <span>© 2026 Eutop1a</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+  <dialog id="finder" aria-label="搜索文章" data-src="/search.json" data-root="/">
+    <form method="dialog"><svg class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
+
+      <input type="search" aria-label="搜索文章" placeholder="搜索标题、标签或正文…" autofocus>
+      <button aria-label="关闭搜索">Esc</button>
+    </form>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

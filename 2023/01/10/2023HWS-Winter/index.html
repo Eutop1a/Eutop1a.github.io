@@ -67,7 +67,7 @@
 <p>看到在调用a.check之前先是调用了b.a()这个函数，跟进查看</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230108205115919.png" alt="image-20230108205115919"></p>
 <p>看到有个doDex注入，感觉是有鬼，但是具体找不到在哪里</p>
-<p>漫无目的的查看com.me.creackme下的所有类</p>
+<p>到了这里，我已经没了明确的方向。把 com.me.creackme 下面的类挨个翻了一遍，更像是在碰运气。</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230108205255560.png" alt="image-20230108205255560"></p>
 <p>看到C这个类有进行打开enc文件然后进行异或的操作，解压apk找到了这个enc文件</p>
 <p>写脚本解密</p>
@@ -81,7 +81,8 @@
 
 <p>所以最后</p>
 <p>flag{076a554cef6742b402d74c1013dadde9}</p>
-<h1 id="sound-from-somewhere"><a href="#sound-from-somewhere" class="headerlink" title="sound from somewhere"></a>sound from somewhere</h1><p>wav文件，用Audacity打开之后发现是波形</p>
+<h1 id="sound-from-somewhere"><a href="#sound-from-somewhere" class="headerlink" title="sound from somewhere"></a>sound from somewhere</h1><p>这题给我留下的印象，倒是那一阵折腾声音设备的时间。上一题的截图里全是代码，这一节却得把音频设置也记下来。</p>
+<p>wav文件，用Audacity打开之后发现是波形</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230107214933334.png" alt="image-20230107214933334"></p>
 <p>经过一番搜索，最终定位到了sstv</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230107215344790.png" alt="image-20230107215344790"></p>
@@ -92,7 +93,8 @@
 <p>得到flag</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230107215847248.png" alt="image-20230107215847248"></p>
 <p>所以flag就是flag{OuTer_Wilds}</p>
-<h1 id="easyre"><a href="#easyre" class="headerlink" title="easyre"></a>easyre</h1><p>一眼顶针，主要的加密逻辑是XTEA</p>
+<h1 id="easyre"><a href="#easyre" class="headerlink" title="easyre"></a>easyre</h1><p>最后回到 easyre。前两题都有走弯路的地方，这题留下的记录短得多。下面按当时的笔记顺序整理，结尾保留了验证结果。</p>
+<p>一眼顶针，主要的加密逻辑是XTEA</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230108204636076.png" alt="image-20230108204636076"></p>
 <p>在imports里面找到了memcmp函数，然后在左边搜索，定位到密文比较的地方</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230108204022997.png" alt="image-20230108204022997"></p>

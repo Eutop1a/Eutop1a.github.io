@@ -52,7 +52,9 @@
     <a class="more" target="_blank" rel="noopener" href="/2023/09/06/MongoDBCheatSheet/MongoDBCheatSheet.pdf">在新窗口打开 PDF ↗</a>
   
   <div class="prose"><p>这份 MongoDB 速查表适合在写代码时放在手边，用来核对集合与文档的常用操作。手机上可以点上方链接单独打开 PDF，横屏放大阅读。</p>
-<div style="text-align: center;">
+<h2 id="从一条文档开始查"><a href="#从一条文档开始查" class="headerlink" title="从一条文档开始查"></a>从一条文档开始查</h2><p>假设订单把城市放在嵌套的收货地址里。先看一条真实文档，确认字段路径、大小写和数据类型，再写筛选条件。数字 42 和字符串 “42” 在查询里有区别。</p>
+<p>如果只关心订单号和城市，可以用投影收窄返回字段。遇到结果为空，先去掉附加条件，逐项加回来。这样更容易找到从哪一步开始没有匹配记录。</p>
+<h2 id="MongoDB-速查表原页"><a href="#MongoDB-速查表原页" class="headerlink" title="MongoDB 速查表原页"></a>MongoDB 速查表原页</h2><div style="text-align: center;">
   <object data="./MongoDBCheatSheet.pdf" type="application/pdf" width="100%" height="2000px">
     <p>如果无法查看PDF，请点击<a href="./MongoDBCheatSheet.pdf">此链接</a>进行下载。</p>
   </object>

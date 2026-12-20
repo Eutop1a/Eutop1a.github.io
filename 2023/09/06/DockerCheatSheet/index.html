@@ -52,7 +52,9 @@
     <a class="more" target="_blank" rel="noopener" href="/2023/09/06/DockerCheatSheet/DockerCheatSheet.pdf">在新窗口打开 PDF ↗</a>
   
   <div class="prose"><p>这份 Docker 速查表适合在写代码时放在手边，用来核对镜像和容器的常用操作。手机上可以点上方链接单独打开 PDF，横屏放大阅读。</p>
-<div class="centered-div">
+<h2 id="镜像还在，容器去哪了？"><a href="#镜像还在，容器去哪了？" class="headerlink" title="镜像还在，容器去哪了？"></a>镜像还在，容器去哪了？</h2><p>同一个镜像可以启动好几个容器。排查时，先想清楚要找的是下载到本地的镜像，还是某次运行留下的容器。</p>
+<p>比如服务刚启动就退出，默认的容器列表可能空空如也。先用 <code>docker ps -a</code> 找到刚退出的实例，再用 <code>docker logs</code> 看它最后输出了什么。重建容器之前，记得核对数据卷挂载的位置。</p>
+<h2 id="Docker-速查表原页"><a href="#Docker-速查表原页" class="headerlink" title="Docker 速查表原页"></a>Docker 速查表原页</h2><div class="centered-div">
   <div class="pdf-container">
     <object data="./DockerCheatSheet.pdf" type="application/pdf" width="100%" height="800px">
       <p>如果无法查看PDF，请点击<a href="./DockerCheatSheet.pdf">此链接</a>进行下载。</p>

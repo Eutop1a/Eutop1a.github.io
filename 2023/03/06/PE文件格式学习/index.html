@@ -55,9 +55,9 @@
   
   
   <div class="prose"><p>读 PE 文件时，我一直在想一个问题：磁盘上的文件和装进内存的程序，为什么看起来不完全一样？这一篇从文件的结构开始梳理。</p>
-<h1 id="PE文件格式"><a href="#PE文件格式" class="headerlink" title="PE文件格式"></a>PE文件格式</h1><h2 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h2><p><strong>PE文件是Windows操作系统下使用的可执行文件格式</strong>。<em>PE：Portable Executable</em>  </p>
+<h1 id="PE文件格式"><a href="#PE文件格式" class="headerlink" title="PE文件格式"></a>PE文件格式</h1><h2 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h2><p>PE 是 Portable Executable 的缩写。Windows 下常见的 EXE 和 DLL 都采用这种格式。理解它时，我习惯把文件在磁盘上的布局和加载后的内存布局放在一起看。  </p>
 <p>PE文件指的是32位的可执行文件，也成为PE32，64位的可执行文件称为PE+或者PE32+，是PE32文件的一种拓展（<u>不是PE64</u>）</p>
-<p>观察PE文件的各个结构体成员的值，推荐使用CFF Explorer</p>
+<p>下面用 CFF Explorer 对照字段名和值。先看结构之间的关系，再回到十六进制视图核对原始字节。</p>
 <h2 id="PE文件格式-1"><a href="#PE文件格式-1" class="headerlink" title="PE文件格式"></a>PE文件格式</h2><center>PE文件种类</center>
 
 <table>
@@ -86,30 +86,30 @@
 </tbody></table>
 <p>以IDA pro(x32)为例</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306104549571.png" alt="image-20230306104549571"></p>
-<p>一般判断一个文件是否为PE文件主要看的就是他是否具有 <strong>MZ和PE</strong>这两个标志</p>
-<h3 id="PE头"><a href="#PE头" class="headerlink" title="PE头"></a>PE头</h3><h4 id="DOS头"><a href="#DOS头" class="headerlink" title="DOS头"></a>DOS头</h4><p>在微软创建PE文件时，DOS文件正在被广泛使用，所以为了兼容DOS文件，DOS头出现了，也就是<strong>IMAGE_DOS_HEADER结构体</strong>，用于拓展已有的DOS EXE头</p>
+<p>文件开头的 MZ 和后面的 PE 签名是两处醒目的标记。只看到 MZ 还不能断定文件是有效的 PE，还要核对头部位置和内容。</p>
+<h3 id="PE头"><a href="#PE头" class="headerlink" title="PE头"></a>PE头</h3><h4 id="DOS头"><a href="#DOS头" class="headerlink" title="DOS头"></a>DOS头</h4><p>PE 在文件开头保留了旧式 DOS 可执行文件的头部。这个结构叫作 <strong>IMAGE_DOS_HEADER</strong>，也是理解后面各部分位置的起点。</p>
 <p>IMAGE_DOS_HEADER结构体的大小是64字节</p>
 <p>在<strong>winnt.h</strong>中可以找到该结构体的定义</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306105159377.png" alt="image-20230306105159377"></p>
-<p>需要掌握的主要就是<u><strong>e_maigc和e_lfanew</strong></u>两个成员</p>
+<p>第一次读这个结构时，可以先记两个成员。e_magic 保存文件开头的标记，e_lfanew 记录 NT 头相对文件起点的偏移。</p>
 <p>e_magic：DOS签名，即4D5A —&gt; ASCII值 “MZ”</p>
 <p>e_lfanew：指示NT头的偏移（根据不同文件拥有可变值）</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306105646938.png" alt="image-20230306105646938"></p>
-<p>在IDA pro(x32)这里，e_magic的值为4D5A，e_lfanew的值为00000100</p>
+<p>图中开头的两个字节依次是 4D、5A，对应字符 MZ。按小端整数读取时，e_magic 为 0x5A4D。这个样本的 e_lfanew 为 0x100。</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306223749684.png"></p>
 <h4 id="DOS存根"><a href="#DOS存根" class="headerlink" title="DOS存根"></a>DOS存根</h4><p>DOS存根(stub)在DOS头下方，是可选项，主要有代码和数据混合而成，大小不固定(没有DOS存根，文件也可以正常运行)</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306105957244.png" alt="image-20230306105957244"></p>
-<p>在32位Windows OS环境下，PE loader识别到DOS头，该文件被识别为PE文件，这段DOS存根不会被执行。</p>
-<p>在DOS环境中或者是DOS debug下，可以执行这段代码(不认识PE文件格式，所以识别为DOS文件)。</p>
+<p>Windows 加载有效的 PE 映像时，会按 PE 头描述的布局继续处理，跳过 DOS 存根。</p>
+<p>在 DOS 环境下，旧式加载器能识别开头的 DOS 格式，因此可以执行这段存根。</p>
 <h4 id="NT头"><a href="#NT头" class="headerlink" title="NT头"></a>NT头</h4><p>在winnt.h文件中可以找到<strong>IMAGE_NT_HEADERS</strong>结构体的定义</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306110411583.png" alt="image-20230306110411583"></p>
 <p>IMAGE_NT_HEADERS主要由三个成员构成，第一个为签名(<strong>signature</strong>)结构体，值为50450000 (“PE” 00)。</p>
-<p>另两外两个成员是文件头(<strong>FileHeader</strong>)和可选头(<strong>OptionalHeader</strong>)</p>
+<p>签名之后依次是文件头（FileHeader）和可选头（OptionalHeader）。前者描述目标平台及节的数量，后者记录加载映像所需的参数。</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306111040054.png" alt="image-20230306111040054"></p>
 <p>IMAGE_NT_HEADERS结构体的大小为F8</p>
 <h4 id="FileHeader"><a href="#FileHeader" class="headerlink" title="FileHeader"></a>FileHeader</h4><p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306111107961.png" alt="image-20230306111107961"></p>
 <p>IMAGE_FILE_HEADER有下面四个重要成员，如果他们设置不正确，可能导致文件无法正常运行</p>
-<h5 id="Machine"><a href="#Machine" class="headerlink" title="Machine"></a>Machine</h5><p>每个CPU都拥有唯一的Machine码，兼容32为Intel x86芯片的Machine码为14C</p>
+<h5 id="Machine"><a href="#Machine" class="headerlink" title="Machine"></a>Machine</h5><p>Machine 标识目标处理器架构。以 32 位 x86 为例，对应的值为 0x014C。</p>
 <p>下面是定义在winnt.h里的Machine码</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306111345971.png" alt="image-20230306111345971"></p>
 <h5 id="NumberOfSection"><a href="#NumberOfSection" class="headerlink" title="NumberOfSection"></a>NumberOfSection</h5><p>PE文件把代码，数据，资源等依据属性分类到各节区中存储</p>
@@ -185,7 +185,7 @@
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 32位选项头结构体：_IMAGE_OPTIONAL_HEADER</span></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> _<span class="title">IMAGE_OPTIONAL_HEADER</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">    WORD   Magic;                            <span class="comment">//* PE标志字：32位（0x10B），64位（0x20B）</span></span><br><span class="line">    BYTE   MajorLinkerVersion;               <span class="comment">//  主链接器版本号</span></span><br><span class="line">    BYTE   MinorLinkerVersion;               <span class="comment">//  副链接器版本号</span></span><br><span class="line">    DWORD  SizeOfCode;                        <span class="comment">//  代码所占空间大小（代码节大小）</span></span><br><span class="line">    DWORD  SizeOfInitializedData;         <span class="comment">//  已初始化数据所占空间大小</span></span><br><span class="line">    DWORD  SizeOfUninitializedData;           <span class="comment">//  未初始化数据所占空间大小</span></span><br><span class="line">    DWORD  AddressOfEntryPoint;               <span class="comment">//* 程序执行入口RVA，(w)(Win)mainCRTStartup：即0D首次断下来的自进程地址</span></span><br><span class="line">    DWORD  BaseOfCode;                        <span class="comment">//  代码段基址</span></span><br><span class="line">    DWORD  BaseOfData;                        <span class="comment">//  数据段基址</span></span><br><span class="line">    DWORD  ImageBase;                     <span class="comment">//* 内存加载基址，exe默认0x400000，dll默认0x10000000</span></span><br><span class="line">    DWORD  SectionAlignment;              <span class="comment">//* 节区数据在内存中的对齐值，一定是4的倍数，一般是0x1000(4096=4K)</span></span><br><span class="line">    DWORD  FileAlignment;                 <span class="comment">//* 节区数据在文件中的对齐值，一般是0x200(磁盘扇区大小512)</span></span><br><span class="line">    WORD   MajorOperatingSystemVersion;      <span class="comment">//  要求操作系统最低版本号的主版本号</span></span><br><span class="line">    WORD   MinorOperatingSystemVersion;      <span class="comment">//  要求操作系统最低版本号的副版本号</span></span><br><span class="line">    WORD   MajorImageVersion;                <span class="comment">//  可运行于操作系统的主版本号</span></span><br><span class="line">    WORD   MinorImageVersion;                <span class="comment">//  可运行于操作系统的次版本号</span></span><br><span class="line">    WORD   MajorSubsystemVersion;            <span class="comment">//  主子系统版本号：不可修改</span></span><br><span class="line">    WORD   MinorSubsystemVersion;            <span class="comment">//  副子系统版本号</span></span><br><span class="line">    DWORD  Win32VersionValue;             <span class="comment">//  版本号：不被病毒利用的话一般为0,XP中不可修改</span></span><br><span class="line">    DWORD  SizeOfImage;                       <span class="comment">//* PE文件在进程内存中的总大小，与SectionAlignment对齐</span></span><br><span class="line">    DWORD  SizeOfHeaders;                 <span class="comment">//* PE文件头部在文件中的按照文件对齐后的总大小（所有头 + 节表）</span></span><br><span class="line">    DWORD  CheckSum;                      <span class="comment">//  对文件做校验，判断文件是否被修改：3环无用，MapFileAndCheckSum获取</span></span><br><span class="line">    WORD   Subsystem;                        <span class="comment">//  子系统，与连接选项/system相关：1=驱动程序，2=图形界面，3=控制台/Dll</span></span><br><span class="line">    WORD   DllCharacteristics;               <span class="comment">//  文件特性</span></span><br><span class="line">    DWORD  SizeOfStackReserve;                <span class="comment">//  初始化时保留的栈大小</span></span><br><span class="line">    DWORD  SizeOfStackCommit;             <span class="comment">//  初始化时实际提交的栈大小</span></span><br><span class="line">    DWORD  SizeOfHeapReserve;             <span class="comment">//  初始化时保留的堆大小</span></span><br><span class="line">    DWORD  SizeOfHeapCommit;              <span class="comment">//  初始化时实际提交的堆大小</span></span><br><span class="line">    DWORD  LoaderFlags;                       <span class="comment">//  已废弃，与调试有关，默认为 0</span></span><br><span class="line">    DWORD  NumberOfRvaAndSizes;               <span class="comment">//  下边数据目录的项数，此字段自Windows NT发布以来,一直是16</span></span><br><span class="line">    IMAGE_DATA_DIRECTORY DataDirectory[IMAGE_NUMBEROF_DIRECTORY_ENTRIES];<span class="comment">// 数据目录表</span></span><br><span class="line">&#125; IMAGE_OPTIONAL_HEADER32, * PIMAGE_OPTIONAL_HEADER32;</span><br><span class="line"> </span><br><span class="line"><span class="comment">//* 字段6：AddressOfEntryPoint 表 程序入口RVA，即OEP:</span></span><br><span class="line">      EOP:程序入口点，壳相关概念</span><br><span class="line">      OEP:原本的程序入口点（实际为偏移，+模块基址=实际入口点）</span><br><span class="line">      EP: 被加工后的入口点</span><br><span class="line"><span class="comment">//* 字段9：ImageBase 表 模块加载基地址，exe默认0x400000，dll默认0x10000000</span></span><br><span class="line">      建议装载地址：exe映射加载到内存中的首地址= PE <span class="number">0</span>处，即实例句柄hInstance</span><br><span class="line">      一般而言，exe文件可遵从装载地址建议，但dll文件无法满足</span><br><span class="line"><span class="comment">//* 尾字段：DataDirectory 表 数据目录表，用来定义多种不通用处的数据块。</span></span><br><span class="line">      存储了PE中各个表的位置，详情参考IMAGE_DIRECTORY_ENTRY...系列宏</span><br></pre></td></tr></table></figure>
 
 <p><a target="_blank" rel="noopener" href="https://bbs.kanxue.com/thread-270210.htm">原创]归纳PE结构基础知识，顺便手撕个PE-编程技术-看雪论坛-安全社区|安全招聘|bbs.pediy.com (kanxue.com)</a> </p>
-<h4 id="节区头"><a href="#节区头" class="headerlink" title="节区头"></a>节区头</h4><p>节区头定义了个节区的属性</p>
+<h4 id="节区头"><a href="#节区头" class="headerlink" title="节区头"></a>节区头</h4><p>节区头记录每个节的位置、大小和属性。把文件视图和内存视图并排放，就能看出为什么同一个节需要两套位置和大小字段。</p>
 <table>
 <thead>
 <tr>
@@ -206,25 +206,25 @@
 <td>非执行，读取权限</td>
 </tr>
 </tbody></table>
-<p>节区头是由IMAGE_SECTION_HEADER结构体组成的数组，每个结构体对应一个节区</p>
+<p>这些记录按顺序组成 IMAGE_SECTION_HEADER 数组。每个元素描述一个节，元素个数由文件头中的 NumberOfSections 给出。</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306223555772.png" alt="image-20230306223555772"></p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// IMAGE_SECTION_HEADER 节表结构体，大小40B</span></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> _<span class="title">IMAGE_SECTION_HEADER</span> &#123;</span></span><br><span class="line">  BYTE  Name[IMAGE_SIZEOF_SHORT_NAME];  <span class="comment">// 节表名称：描述性字段</span></span><br><span class="line">  <span class="comment">// 下方4个字段：从文件S1处开始，拷贝S2大小的数据，到内存S3处，有效数据占用内存S4大小</span></span><br><span class="line">  <span class="class"><span class="keyword">union</span> &#123;</span></span><br><span class="line">    DWORD PhysicalAddress;</span><br><span class="line">    DWORD VirtualSize;         <span class="comment">// S4:内存大小</span></span><br><span class="line">  &#125; Misc;</span><br><span class="line">  DWORD VirtualAddress;          <span class="comment">// S3:内存地址：基于模块基址</span></span><br><span class="line">  DWORD SizeOfRawData;           <span class="comment">// S2:文件大小</span></span><br><span class="line">  DWORD PointerToRawData;        <span class="comment">// S1:文件偏移</span></span><br><span class="line">  DWORD PointerToRelocations;    <span class="comment">// 无用</span></span><br><span class="line">  DWORD PointerToLinenumbers;    <span class="comment">// 无用</span></span><br><span class="line">  WORD  NumberOfRelocations;    <span class="comment">// 无用</span></span><br><span class="line">  WORD  NumberOfLinenumbers;    <span class="comment">// 无用</span></span><br><span class="line">  DWORD Characteristics;     <span class="comment">// 节属性，取值IMAGE_SCN_...系列宏(bit OR)</span></span><br><span class="line">&#125; IMAGE_SECTION_HEADER, *PIMAGE_SECTION_HEADER;</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230306223719784.png" alt="image-20230306223719784"></p>
-<h3 id="RVA-to-RAW"><a href="#RVA-to-RAW" class="headerlink" title="RVA to RAW"></a>RVA to RAW</h3><h4 id="Offset"><a href="#Offset" class="headerlink" title="Offset"></a>Offset</h4><p>是指数据在文件中相对于文件开始位置的偏移</p>
-<h4 id="VA"><a href="#VA" class="headerlink" title="VA"></a>VA</h4><p>是指数据在进程虚拟内存的绝对地址</p>
-<h4 id="RVA"><a href="#RVA" class="headerlink" title="RVA"></a>RVA</h4><p>是指数据在进程虚拟内存中某个基准位置（ImageBase）开始的相对地址</p>
+<h3 id="RVA-to-RAW"><a href="#RVA-to-RAW" class="headerlink" title="RVA to RAW"></a>RVA to RAW</h3><h4 id="Offset"><a href="#Offset" class="headerlink" title="Offset"></a>Offset</h4><p>从文件第一个字节开始计数，得到文件偏移。这个坐标只描述磁盘上的位置。</p>
+<h4 id="VA"><a href="#VA" class="headerlink" title="VA"></a>VA</h4><p>VA 表示进程虚拟地址空间中的具体位置。记录它时要说明当前进程和这次加载的上下文。</p>
+<h4 id="RVA"><a href="#RVA" class="headerlink" title="RVA"></a>RVA</h4><p>RVA 从映像的加载基址算起。整个映像换个位置加载，同一字段的 VA 会变，RVA 通常保持不变。</p>
 <h4 id="VA和RVA满足的换算关系"><a href="#VA和RVA满足的换算关系" class="headerlink" title="VA和RVA满足的换算关系"></a>VA和RVA满足的换算关系</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">RVA = VA - ImageBase</span><br></pre></td></tr></table></figure>
 
 <h4 id="文件偏移（RAW）"><a href="#文件偏移（RAW）" class="headerlink" title="文件偏移（RAW）"></a>文件偏移（RAW）</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">RAW = RVA - VirtualAddress + PointerToRawData</span><br></pre></td></tr></table></figure>
 
 <p>注：其中VirtualAddress为RVA所在节区的VA（VA - ImageBase）地址，PointerToRawData为RVA所在节区对应在文件中节区的偏移（Offset）</p>
-<h3 id="IAT"><a href="#IAT" class="headerlink" title="IAT"></a>IAT</h3><h4 id="IMAGE-IMPORT-DESCRIPTOR"><a href="#IMAGE-IMPORT-DESCRIPTOR" class="headerlink" title="IMAGE_IMPORT_DESCRIPTOR"></a>IMAGE_IMPORT_DESCRIPTOR</h4><p>该结构体中记录着PE文件要导入哪些库文件</p>
+<h3 id="IAT"><a href="#IAT" class="headerlink" title="IAT"></a>IAT</h3><h4 id="IMAGE-IMPORT-DESCRIPTOR"><a href="#IMAGE-IMPORT-DESCRIPTOR" class="headerlink" title="IMAGE_IMPORT_DESCRIPTOR"></a>IMAGE_IMPORT_DESCRIPTOR</h4><p>导入描述符按库组织信息。一个程序可能从同一个库引用多个函数，这些函数共享同一份库记录。</p>
 <p>在winnt.h中可以找到关于他的定义</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230313110516820.png" alt="image-20230313110516820"></p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> _<span class="title">IMAGE_IMPORT_DESCRIPTOR</span> &#123;</span></span><br><span class="line">    <span class="class"><span class="keyword">union</span> &#123;</span></span><br><span class="line">        DWORD   Characteristics;           </span><br><span class="line">        DWORD   OriginalFirstThunk;<span class="comment">//INT(Import Name Table) address (RVA)         </span></span><br><span class="line">    &#125; DUMMYUNIONNAME;</span><br><span class="line">    DWORD   TimeDateStamp;                 </span><br><span class="line">    DWORD   ForwarderChain;                 </span><br><span class="line">    DWORD   Name;					<span class="comment">//library name string address(RVA)</span></span><br><span class="line">    DWORD   FirstThunk; 			<span class="comment">//IAT(Import Address Table) address(RVA)                 </span></span><br><span class="line">&#125; IMAGE_IMPORT_DESCRIPTOR;</span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> _<span class="title">IMAGE_IMPORT_BY_NAME</span> &#123;</span></span><br><span class="line">    WORD    Hint;					<span class="comment">//ordinal</span></span><br><span class="line">    CHAR   Name[<span class="number">1</span>];					<span class="comment">//function name string</span></span><br><span class="line">&#125; IMAGE_IMPORT_BY_NAME, *PIMAGE_IMPORT_BY_NAME;</span><br></pre></td></tr></table></figure>
 
-<p>执行一个程序时，导入多少个库就存在多少个IMAGE_IMPORT_DESCRIPTOR结构体，这些结构体形成了数组，且以NULL结构体结束。</p>
+<p>常规导入表中，每个库对应一个 IMAGE_IMPORT_DESCRIPTOR。最后还有一条全零记录，用来标记数组结束。</p>
 <p>注意：</p>
 <ul>
 <li><p>INT 和 IAT 是DWORD数组，以NULL结束</p>
@@ -267,7 +267,7 @@
 
 
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20230313121347228.png" alt="image-20230313121347228"></p>
-<p>GetprocAddress()函数引用EAT来获取指定API的地址。</p>
+<p>从调用方看，GetProcAddress 根据模块和导出名称或序号查找地址。前面的导入表记录程序需要什么，这里的导出表则说明模块提供什么。</p>
 <h4 id="GetProcAddress操作原理"><a href="#GetProcAddress操作原理" class="headerlink" title="GetProcAddress操作原理"></a>GetProcAddress操作原理</h4><ol>
 <li>利用AddressOfNames成员转到”函数名称数组“</li>
 <li>”函数名称数组“中存储着字符串地址。通过strcmp，查找指定的函数名称（数组的索引称为name_index）</li>

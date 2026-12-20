@@ -50,67 +50,60 @@
   
     <details class="outline">
       <summary>文章目录</summary>
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E6%9F%A5%E5%91%BD%E4%BB%A4"><span class="toc-text">按数据类型查命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1%E3%80%81%E5%AD%97%E7%AC%A6%E4%B8%B2String"><span class="toc-text">1、字符串String</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2%E3%80%81%E5%88%97%E8%A1%A8List"><span class="toc-text">2、列表List</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B0%86%E5%85%83%E7%B4%A0%E6%B7%BB%E5%8A%A0%E5%88%B0%E5%88%97%E8%A1%A8%E7%9A%84%E5%A4%B4%E9%83%A8%E6%88%96%E5%B0%BE%E9%83%A8"><span class="toc-text">将元素添加到列表的头部或尾部</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E5%88%97%E8%A1%A8%E5%86%85%E5%AE%B9"><span class="toc-text">获取列表内容</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B7%BB%E5%8A%A0%E5%A4%9A%E4%B8%AA%E5%85%83%E7%B4%A0"><span class="toc-text">添加多个元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E5%A4%B4%E9%83%A8%E6%88%96%E5%B0%BE%E9%83%A8%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">删除头部或尾部的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E5%88%97%E8%A1%A8%E7%9A%84%E9%95%BF%E5%BA%A6"><span class="toc-text">查看列表的长度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3%E3%80%81%E9%9B%86%E5%90%88Set"><span class="toc-text">3、集合Set</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#set%E5%92%8C%E5%88%97%E8%A1%A8%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">set和列表的区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91set%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%85%83%E7%B4%A0"><span class="toc-text">向set中添加元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">查看集合中的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A4%E6%96%AD%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E6%98%AF%E5%90%A6%E5%9C%A8%E9%9B%86%E5%90%88%E4%B8%AD"><span class="toc-text">判断一个元素是否在集合中</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">删除集合中的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E9%9B%86%E5%90%88%E7%9A%84%E4%BA%A4%E9%9B%86"><span class="toc-text">计算集合的交集</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E9%9B%86%E5%90%88%E7%9A%84%E5%B7%AE%E9%9B%86"><span class="toc-text">计算集合的差集</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E9%9B%86%E5%90%88%E7%9A%84%E5%B9%B6%E9%9B%86"><span class="toc-text">计算集合的并集</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4%E3%80%81%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88SortedSet"><span class="toc-text">4、有序集合SortedSet</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%85%83%E7%B4%A0"><span class="toc-text">向有序集合中添加元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">查看有序集合中的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%88%90%E5%91%98%E7%9A%84%E5%80%BC"><span class="toc-text">查看某个成员的值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%88%90%E5%91%98%E7%9A%84%E6%8E%92%E5%90%8D"><span class="toc-text">查看某个成员的排名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E4%BB%8E%E5%A4%A7%E5%88%B0%E5%B0%8F%E7%9A%84%E6%8E%92%E5%90%8D"><span class="toc-text">查看从大到小的排名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E6%9F%90%E4%B8%AA%E6%88%90%E5%91%98"><span class="toc-text">删除有序集合中的某个成员</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5%E3%80%81%E5%93%88%E5%B8%8CHash"><span class="toc-text">5、哈希Hash</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91hash%E4%B8%AD%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">向hash中添加一个键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96hash%E4%B8%AD%E7%9A%84%E6%9F%90%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">获取hash中的某个键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96hash%E4%B8%AD%E7%9A%84%E6%89%80%E6%9C%89%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">获取hash中的所有键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4hash%E4%B8%AD%E7%9A%84%E6%9F%90%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">删除hash中的某个键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A4%E6%96%AD%E6%9F%90%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8"><span class="toc-text">判断某个键值对是否存在</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96hash%E4%B8%AD%E7%9A%84%E6%89%80%E6%9C%89%E9%94%AE"><span class="toc-text">获取hash中的所有键</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E9%94%AE%E7%9A%84%E6%95%B0%E9%87%8F"><span class="toc-text">获取所有键的数量</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6%E3%80%81%E5%8F%91%E5%B8%83%E8%AE%A2%E9%98%85%E6%A8%A1%E5%BC%8F"><span class="toc-text">6、发布订阅模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A2%E9%98%85%E4%B8%80%E4%B8%AA%E9%A2%91%E9%81%93"><span class="toc-text">订阅一个频道</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%91%E5%B8%83%E6%B6%88%E6%81%AF"><span class="toc-text">发布消息</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7%E3%80%81%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97Stream"><span class="toc-text">7、消息队列Stream</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91Stream%E4%B8%AD%E6%B7%BB%E5%8A%A0%E6%B6%88%E6%81%AF"><span class="toc-text">向Stream中添加消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8Bstream%E4%B8%AD%E6%B6%88%E6%81%AF%E7%9A%84%E6%95%B0%E9%87%8F"><span class="toc-text">查看stream中消息的数量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%B6%88%E6%81%AF%E7%9A%84%E8%AF%A6%E7%BB%86%E5%86%85%E5%AE%B9"><span class="toc-text">查看消息的详细内容</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF"><span class="toc-text">删除消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E6%B6%88%E6%81%AF"><span class="toc-text">读取消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84"><span class="toc-text">创建消费者组</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="toc-text">获取消费者组的信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84%E4%B8%AD%E6%B7%BB%E5%8A%A0%E6%B6%88%E8%B4%B9%E8%80%85"><span class="toc-text">向消费者组中添加消费者</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E6%B6%88%E6%81%AF-1"><span class="toc-text">读取消息</span></a></li></ol></li></ol></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E6%9F%A5%E5%91%BD%E4%BB%A4"><span class="toc-text">按数据类型查命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1%E3%80%81%E5%AD%97%E7%AC%A6%E4%B8%B2String"><span class="toc-text">1、字符串String</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2%E3%80%81%E5%88%97%E8%A1%A8List"><span class="toc-text">2、列表List</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B0%86%E5%85%83%E7%B4%A0%E6%B7%BB%E5%8A%A0%E5%88%B0%E5%88%97%E8%A1%A8%E7%9A%84%E5%A4%B4%E9%83%A8%E6%88%96%E5%B0%BE%E9%83%A8"><span class="toc-text">将元素添加到列表的头部或尾部</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E5%88%97%E8%A1%A8%E5%86%85%E5%AE%B9"><span class="toc-text">获取列表内容</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B7%BB%E5%8A%A0%E5%A4%9A%E4%B8%AA%E5%85%83%E7%B4%A0"><span class="toc-text">添加多个元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E5%A4%B4%E9%83%A8%E6%88%96%E5%B0%BE%E9%83%A8%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">删除头部或尾部的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E5%88%97%E8%A1%A8%E7%9A%84%E9%95%BF%E5%BA%A6"><span class="toc-text">查看列表的长度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3%E3%80%81%E9%9B%86%E5%90%88Set"><span class="toc-text">3、集合Set</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#set%E5%92%8C%E5%88%97%E8%A1%A8%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">set和列表的区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91set%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%85%83%E7%B4%A0"><span class="toc-text">向set中添加元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">查看集合中的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A4%E6%96%AD%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E6%98%AF%E5%90%A6%E5%9C%A8%E9%9B%86%E5%90%88%E4%B8%AD"><span class="toc-text">判断一个元素是否在集合中</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">删除集合中的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E9%9B%86%E5%90%88%E7%9A%84%E4%BA%A4%E9%9B%86"><span class="toc-text">计算集合的交集</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E9%9B%86%E5%90%88%E7%9A%84%E5%B7%AE%E9%9B%86"><span class="toc-text">计算集合的差集</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E9%9B%86%E5%90%88%E7%9A%84%E5%B9%B6%E9%9B%86"><span class="toc-text">计算集合的并集</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4%E3%80%81%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88SortedSet"><span class="toc-text">4、有序集合SortedSet</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%85%83%E7%B4%A0"><span class="toc-text">向有序集合中添加元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">查看有序集合中的元素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%88%90%E5%91%98%E7%9A%84%E5%80%BC"><span class="toc-text">查看某个成员的值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%9F%90%E4%B8%AA%E6%88%90%E5%91%98%E7%9A%84%E6%8E%92%E5%90%8D"><span class="toc-text">查看某个成员的排名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E4%BB%8E%E5%A4%A7%E5%88%B0%E5%B0%8F%E7%9A%84%E6%8E%92%E5%90%8D"><span class="toc-text">查看从大到小的排名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E6%9C%89%E5%BA%8F%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E6%9F%90%E4%B8%AA%E6%88%90%E5%91%98"><span class="toc-text">删除有序集合中的某个成员</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5%E3%80%81%E5%93%88%E5%B8%8C-Hash"><span class="toc-text">5、哈希 Hash</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91hash%E4%B8%AD%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">向hash中添加一个键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96hash%E4%B8%AD%E7%9A%84%E6%9F%90%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">获取hash中的某个键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96hash%E4%B8%AD%E7%9A%84%E6%89%80%E6%9C%89%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">获取hash中的所有键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4hash%E4%B8%AD%E7%9A%84%E6%9F%90%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9"><span class="toc-text">删除hash中的某个键值对</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A4%E6%96%AD%E6%9F%90%E4%B8%AA%E9%94%AE%E5%80%BC%E5%AF%B9%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8"><span class="toc-text">判断某个键值对是否存在</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96hash%E4%B8%AD%E7%9A%84%E6%89%80%E6%9C%89%E9%94%AE"><span class="toc-text">获取hash中的所有键</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E9%94%AE%E7%9A%84%E6%95%B0%E9%87%8F"><span class="toc-text">获取所有键的数量</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6%E3%80%81%E5%8F%91%E5%B8%83%E8%AE%A2%E9%98%85%E6%A8%A1%E5%BC%8F"><span class="toc-text">6、发布订阅模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A2%E9%98%85%E4%B8%80%E4%B8%AA%E9%A2%91%E9%81%93"><span class="toc-text">订阅一个频道</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%91%E5%B8%83%E6%B6%88%E6%81%AF"><span class="toc-text">发布消息</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7%E3%80%81%E6%B6%88%E6%81%AF%E6%B5%81-Stream"><span class="toc-text">7、消息流 Stream</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91Stream%E4%B8%AD%E6%B7%BB%E5%8A%A0%E6%B6%88%E6%81%AF"><span class="toc-text">向Stream中添加消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8Bstream%E4%B8%AD%E6%B6%88%E6%81%AF%E7%9A%84%E6%95%B0%E9%87%8F"><span class="toc-text">查看stream中消息的数量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8B%E6%B6%88%E6%81%AF%E7%9A%84%E8%AF%A6%E7%BB%86%E5%86%85%E5%AE%B9"><span class="toc-text">查看消息的详细内容</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E6%B6%88%E6%81%AF"><span class="toc-text">删除消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E6%B6%88%E6%81%AF"><span class="toc-text">读取消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84"><span class="toc-text">创建消费者组</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="toc-text">获取消费者组的信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%90%91%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84%E4%B8%AD%E6%B7%BB%E5%8A%A0%E6%B6%88%E8%B4%B9%E8%80%85"><span class="toc-text">向消费者组中添加消费者</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E6%B6%88%E6%81%AF-1"><span class="toc-text">读取消息</span></a></li></ol></li></ol></li></ol>
     </details>
   
   
   <div class="prose"><p>查 Redis 命令时，我习惯先问自己，手里的数据是什么类型？比如一个计数器，虽然每次操作的是数字，却可以从字符串这一节开始查。下面按数据类型整理常用操作。</p>
-<h2 id="按数据类型查命令"><a href="#按数据类型查命令" class="headerlink" title="按数据类型查命令"></a>按数据类型查命令</h2><h3 id="1、字符串String"><a href="#1、字符串String" class="headerlink" title="1、字符串String"></a>1、字符串String</h3><p>redis中是使用字符串保存数值的，所以可以将数字或者布尔值也设置为value，具体的键和值都是大小写敏感的</p>
+<h2 id="按数据类型查命令"><a href="#按数据类型查命令" class="headerlink" title="按数据类型查命令"></a>按数据类型查命令</h2><h3 id="1、字符串String"><a href="#1、字符串String" class="headerlink" title="1、字符串String"></a>1、字符串String</h3><p>先用一个键走完写入、读取、删除和检查存在性这四步。Redis 的字符串可以保存文本，也可以保存数字的字符串表示。键名区分大小写，示例里始终使用同一个键。</p>
 <h5 id="设置一个键值对"><a href="#设置一个键值对" class="headerlink" title="设置一个键值对"></a>设置一个键值对</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SET key value</span><br></pre></td></tr></table></figure>
 
-<p>input: set cqupt 3G<br>receive: OK</p>
+<p>input: set demo:key 3G<br>receive: OK</p>
 <h5 id="获取键对应的值"><a href="#获取键对应的值" class="headerlink" title="获取键对应的值"></a>获取键对应的值</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET key</span><br></pre></td></tr></table></figure>
 
-<p>input: get cqupt<br>receive: “3G”</p>
+<p>input: get demo:key<br>receive: “3G”</p>
 <h5 id="删除键值对"><a href="#删除键值对" class="headerlink" title="删除键值对"></a>删除键值对</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">DEL key</span><br></pre></td></tr></table></figure>
 
-<p>input: del cqupt</p>
+<p>input: del demo:key</p>
 <p>receive:  (integer) 1</p>
-<p>在删除后再获取</p>
-<p>input: get cqupt<br>receive: (nil)</p>
+<p>删掉刚才的键，再读一次，返回值就从原来的字符串变成了空值。</p>
+<p>input: get demo:key<br>receive: (nil)</p>
 <h5 id="判断一个键是否存在"><a href="#判断一个键是否存在" class="headerlink" title="判断一个键是否存在"></a>判断一个键是否存在</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">EXISTS key</span><br></pre></td></tr></table></figure>
 
-<p>input: EXISTS cqupt</p>
+<p>input: EXISTS demo:key</p>
 <p>receive:  (integer) 0   表示不存在</p>
-<p>重新创建之后再exists就会发现返回(integer) 1</p>
+<p>重新写入同一个键，再查 EXISTS，结果就会从 0 变成 1。</p>
 <h5 id="查看存在哪些键"><a href="#查看存在哪些键" class="headerlink" title="查看存在哪些键"></a>查看存在哪些键</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">KEYS pattern</span><br></pre></td></tr></table></figure>
 
-<p>pattern是一个模式，支持正则表达式</p>
-<p>例如 keys * 表示查找所有的键</p>
-<p>keys CQ* 表示所有以CQ开头的键</p>
-<h5 id="删除所有的键"><a href="#删除所有的键" class="headerlink" title="删除所有的键"></a>删除所有的键</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">FLUSHALL</span><br></pre></td></tr></table></figure>
+<p>KEYS 接受的是 glob 风格的通配模式。它会扫描整个键空间，下面的例子只适合小型练习库。</p>
+<p><code>KEYS *</code> 匹配当前数据库里的全部键。</p>
+<p><code>KEYS demo:*</code> 只匹配以 demo: 开头的键。</p>
+<h5 id="清空练习库前先确认范围"><a href="#清空练习库前先确认范围" class="headerlink" title="清空练习库前先确认范围"></a>清空练习库前先确认范围</h5><p><strong>警告</strong>　下面的 FLUSHALL 会清空当前实例的所有数据库。只想删除示例键时，用前面的 DEL 即可。</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">FLUSHALL</span><br></pre></td></tr></table></figure>
 
-
-
-<p>删除之后再keys * </p>
-<p>得到(empty list or set)的回显</p>
-<h5 id="CLI的中文显示设置"><a href="#CLI的中文显示设置" class="headerlink" title="CLI的中文显示设置"></a>CLI的中文显示设置</h5><p>可以正常存储，但是直接打开redis-cli的话只能看到对应的十六进制数</p>
+<p>清空后再次查询键名，</p>
+<p>客户端会显示 <code>(empty list or set)</code>。</p>
+<h5 id="CLI的中文显示设置"><a href="#CLI的中文显示设置" class="headerlink" title="CLI的中文显示设置"></a>CLI的中文显示设置</h5><p>如果中文显示成一串转义字节，可以先调整客户端的输出方式，再判断数据是否存错。</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">redis-cli --raw</span><br></pre></td></tr></table></figure>
-
-
 
 <h5 id="清空屏幕"><a href="#清空屏幕" class="headerlink" title="清空屏幕"></a>清空屏幕</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">clear</span><br></pre></td></tr></table></figure>
 
-
-
-<h5 id="设置带有过期时间的键值对"><a href="#设置带有过期时间的键值对" class="headerlink" title="设置带有过期时间的键值对"></a>设置带有过期时间的键值对</h5><p>TTL: Time To Live</p>
+<h5 id="设置带有过期时间的键值对"><a href="#设置带有过期时间的键值对" class="headerlink" title="设置带有过期时间的键值对"></a>设置带有过期时间的键值对</h5><p>TTL 表示键还可以存活多少秒。<strong>勘误</strong>　下方原代码块中的 <code>TTL key duration</code> 不能设置过期时间。TTL 只读取剩余时间。要设置 10 秒后过期，应使用 <code>EXPIRE demo:key 10</code>。</p>
 <h6 id="查看过期时间"><a href="#查看过期时间" class="headerlink" title="查看过期时间"></a>查看过期时间</h6><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">TTL key</span><br></pre></td></tr></table></figure>
 
-<p>input: TTL cqupt</p>
+<p>input: TTL demo:key</p>
 <p>receive:  -1  说明没有设置过期时间</p>
 <h6 id="设置过期时间"><a href="#设置过期时间" class="headerlink" title="设置过期时间"></a>设置过期时间</h6><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">TTL key duration</span><br></pre></td></tr></table></figure>
 
-<p>input: TTL cqupt 10 &#x2F;&#x2F; 设置10秒后过期</p>
+<p>input: EXPIRE demo:key 10 &#x2F;&#x2F; 设置10秒后过期</p>
 <p>receive:  1</p>
-<p>最后TTL key，收到-2，说明键值对已经过期</p>
-<p>最后再GET key ，没有输出，而且KEYS key也没有显示</p>
+<p>等待十秒再查 TTL，返回 −2，说明键已经不存在了。</p>
+<p>这时 GET 返回空值，按键名也查不到这条记录。</p>
 <h6 id="使用SETEX设置带有过期时间的键值对"><a href="#使用SETEX设置带有过期时间的键值对" class="headerlink" title="使用SETEX设置带有过期时间的键值对"></a>使用SETEX设置带有过期时间的键值对</h6><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SETEX key duration value</span><br></pre></td></tr></table></figure>
 
 <p>input: setex name 5 你好</p>
 <p>receive: OK</p>
 <h5 id="在键不存在时设置键的值"><a href="#在键不存在时设置键的值" class="headerlink" title="在键不存在时设置键的值"></a>在键不存在时设置键的值</h5><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SETNX key value</span><br></pre></td></tr></table></figure>
-
-
 
 <h3 id="2、列表List"><a href="#2、列表List" class="headerlink" title="2、列表List"></a>2、列表List</h3><h4 id="将元素添加到列表的头部或尾部"><a href="#将元素添加到列表的头部或尾部" class="headerlink" title="将元素添加到列表的头部或尾部"></a>将元素添加到列表的头部或尾部</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">LPUSH key value </span><br><span class="line">RPUSH key value</span><br></pre></td></tr></table></figure>
 
@@ -123,7 +116,7 @@
 
 <p>LPUSH letter c d e</p>
 <p>&gt; <strong>LRANGE letter 0 -1</strong> 1) “e” 2) “d” 3) “c” 4) “c” 5) “b” 6) “a”</p>
-<p>可以看到顺序是反的</p>
+<p>LPUSH 依次把 c、d、e 插到表头，所以最后插入的 e 排在最前面。</p>
 <h4 id="删除头部或尾部的元素"><a href="#删除头部或尾部的元素" class="headerlink" title="删除头部或尾部的元素"></a>删除头部或尾部的元素</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">LPOP key [count]</span><br><span class="line">RPOP key [count]</span><br></pre></td></tr></table></figure>
 
 <p>RPOP letter </p>
@@ -131,15 +124,13 @@
 <p>LPOP letter 2</p>
 <h4 id="查看列表的长度"><a href="#查看列表的长度" class="headerlink" title="查看列表的长度"></a>查看列表的长度</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">LLEN key</span><br></pre></td></tr></table></figure>
 
-
-
 <p>RPOPLPUSH实现一个简单的消息队列</p>
 <p>删除列表中指定范围以外的元素</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">LTRIM key start stop</span><br></pre></td></tr></table></figure>
 
-<p>意思是只保留start和stop之内的元素</p>
+<p>LTRIM 会修改原列表，只保留从 start 到 stop 的元素，两个端点都包含在内。</p>
 <p>LTRIM letter 1 3</p>
-<h3 id="3、集合Set"><a href="#3、集合Set" class="headerlink" title="3、集合Set"></a>3、集合Set</h3><h4 id="set和列表的区别"><a href="#set和列表的区别" class="headerlink" title="set和列表的区别"></a>set和列表的区别</h4><p>set是无序的，但是元素不能重复；list是有序的，元素可以重复</p>
+<h3 id="3、集合Set"><a href="#3、集合Set" class="headerlink" title="3、集合Set"></a>3、集合Set</h3><h4 id="set和列表的区别"><a href="#set和列表的区别" class="headerlink" title="set和列表的区别"></a>set和列表的区别</h4><p>选课名单只关心一个人是否选过某门课，适合用集合。若要按时间保留每一次选课操作，即使重复也要记下来，就用列表。</p>
 <h4 id="向set中添加元素"><a href="#向set中添加元素" class="headerlink" title="向set中添加元素"></a>向set中添加元素</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SADD key member [member ...]</span><br></pre></td></tr></table></figure>
 
 <p>例如：</p>
@@ -155,26 +146,16 @@
 </ol>
 <h4 id="判断一个元素是否在集合中"><a href="#判断一个元素是否在集合中" class="headerlink" title="判断一个元素是否在集合中"></a>判断一个元素是否在集合中</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SISMEMBER key member</span><br></pre></td></tr></table></figure>
 
-
-
 <h4 id="删除集合中的元素"><a href="#删除集合中的元素" class="headerlink" title="删除集合中的元素"></a>删除集合中的元素</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SREM key member [member ...]</span><br></pre></td></tr></table></figure>
-
-
 
 <h4 id="计算集合的交集"><a href="#计算集合的交集" class="headerlink" title="计算集合的交集"></a>计算集合的交集</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SINTER key [key ...]</span><br></pre></td></tr></table></figure>
 
-
-
 <h4 id="计算集合的差集"><a href="#计算集合的差集" class="headerlink" title="计算集合的差集"></a>计算集合的差集</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SDIFF key [key ...]</span><br></pre></td></tr></table></figure>
-
-
 
 <h4 id="计算集合的并集"><a href="#计算集合的并集" class="headerlink" title="计算集合的并集"></a>计算集合的并集</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SUNION key [key ...]</span><br></pre></td></tr></table></figure>
 
-
-
-<h3 id="4、有序集合SortedSet"><a href="#4、有序集合SortedSet" class="headerlink" title="4、有序集合SortedSet"></a>4、有序集合SortedSet</h3><p>集合中的每个元素都会关联一个浮点类型的分数，根据这个分数从小到大排序</p>
-<p>成员是唯一的，但是分数是可以重复的</p>
+<h3 id="4、有序集合SortedSet"><a href="#4、有序集合SortedSet" class="headerlink" title="4、有序集合SortedSet"></a>4、有序集合SortedSet</h3><p>给集合中的每位成员配一个分数，就能按分数从低到高读出一张排行榜。</p>
+<p>两位成员可以同分。再次写入同名成员，会更新原有分数。</p>
 <h4 id="向有序集合中添加元素"><a href="#向有序集合中添加元素" class="headerlink" title="向有序集合中添加元素"></a>向有序集合中添加元素</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">ZADD key [NX | XX] [GT | LT] [CH] [INCR] score member [score member ...]</span><br><span class="line"></span><br><span class="line">Required key</span><br><span class="line">Optional [NX | XX]</span><br><span class="line">Optional [GT | LT]</span><br><span class="line">Optional [CH]</span><br><span class="line">Optional [INCR]</span><br><span class="line">Multiple score member</span><br></pre></td></tr></table></figure>
 
 <p>例如：</p>
@@ -184,11 +165,9 @@
 
 <p>例如</p>
 <p>127.0.0.1:6379&gt; ZRANGE result 0 -1<br>浙大<br>复旦<br>北大<br>清华</p>
-<p>在输出成员的时候输出分数</p>
+<p>加上 WITHSCORES，再把每位成员和紧随其后的分数配对阅读。</p>
 <p>127.0.0.1:6379&gt; ZRANGE result 0 -1 WITHSCORES<br>浙大<br>640<br>复旦<br>650<br>北大<br>660<br>清华<br>680</p>
 <h4 id="查看某个成员的值"><a href="#查看某个成员的值" class="headerlink" title="查看某个成员的值"></a>查看某个成员的值</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ZSCORE key member</span><br></pre></td></tr></table></figure>
-
-
 
 <h4 id="查看某个成员的排名"><a href="#查看某个成员的排名" class="headerlink" title="查看某个成员的排名"></a>查看某个成员的排名</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ZRANK key member [WITHSCORE]</span><br></pre></td></tr></table></figure>
 
@@ -196,14 +175,13 @@
 
 <h4 id="删除有序集合中的某个成员"><a href="#删除有序集合中的某个成员" class="headerlink" title="删除有序集合中的某个成员"></a>删除有序集合中的某个成员</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ZREM key member [member ...]</span><br></pre></td></tr></table></figure>
 
-
-
-<h3 id="5、哈希Hash"><a href="#5、哈希Hash" class="headerlink" title="5、哈希Hash"></a>5、哈希Hash</h3><h4 id="向hash中添加一个键值对"><a href="#向hash中添加一个键值对" class="headerlink" title="向hash中添加一个键值对"></a>向hash中添加一个键值对</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HSET key field value [field value ...]</span><br></pre></td></tr></table></figure>
+<h3 id="5、哈希-Hash"><a href="#5、哈希-Hash" class="headerlink" title="5、哈希 Hash"></a>5、哈希 Hash</h3><p>把 person 想成一张资料卡，name 和 age 是卡片里的两个字段。修改年龄时，其他字段原样保留。下面先分别写入两个字段，再用一条命令完成相同的操作。</p>
+<h4 id="向hash中添加一个键值对"><a href="#向hash中添加一个键值对" class="headerlink" title="向hash中添加一个键值对"></a>向hash中添加一个键值对</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HSET key field value [field value ...]</span><br></pre></td></tr></table></figure>
 
 <p>input: HSET person name WCL</p>
 <p>input: HSET person age 20</p>
 <p>也可以是</p>
-<p>intput: HSET person name WCL age 20</p>
+<p>input: HSET person name WCL age 20</p>
 <h4 id="获取hash中的某个键值对"><a href="#获取hash中的某个键值对" class="headerlink" title="获取hash中的某个键值对"></a>获取hash中的某个键值对</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HGET key field</span><br></pre></td></tr></table></figure>
 
 <p>input: HGET person name</p>
@@ -226,14 +204,13 @@
 
 <p>input: HLEN person</p>
 <p>result: (integer) 1</p>
-<h3 id="6、发布订阅模式"><a href="#6、发布订阅模式" class="headerlink" title="6、发布订阅模式"></a>6、发布订阅模式</h3><p>可以有多个订阅，这样在一个频道发布消息的时候，所有的订阅频道就会收到消息</p>
+<h3 id="6、发布订阅模式"><a href="#6、发布订阅模式" class="headerlink" title="6、发布订阅模式"></a>6、发布订阅模式</h3><p>同一个频道可以有多个订阅者。发布消息时，在线且已订阅的客户端都能收到。断开连接期间错过的消息不会自动补发。</p>
 <h4 id="订阅一个频道"><a href="#订阅一个频道" class="headerlink" title="订阅一个频道"></a>订阅一个频道</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SUBSCRIBE channel [channel ...]</span><br></pre></td></tr></table></figure>
 
 <h4 id="发布消息"><a href="#发布消息" class="headerlink" title="发布消息"></a>发布消息</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PUBLISH channel message</span><br></pre></td></tr></table></figure>
 
-
-
-<h3 id="7、消息队列Stream"><a href="#7、消息队列Stream" class="headerlink" title="7、消息队列Stream"></a>7、消息队列Stream</h3><h4 id="向Stream中添加消息"><a href="#向Stream中添加消息" class="headerlink" title="向Stream中添加消息"></a>向Stream中添加消息</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XADD key [NOMKSTREAM] [MAXLEN | MINID [= | ~] threshold [LIMIT count]] * | id field value [field value ...]</span><br></pre></td></tr></table></figure>
+<h3 id="7、消息流-Stream"><a href="#7、消息流-Stream" class="headerlink" title="7、消息流 Stream"></a>7、消息流 Stream</h3><p>如果希望离线后还能接着读，可以把消息写进 Stream。每条记录都有 ID，读取进度也用 ID 表示。下面先看单个读者如何取消息，再看多个消费者如何分担工作。</p>
+<h4 id="向Stream中添加消息"><a href="#向Stream中添加消息" class="headerlink" title="向Stream中添加消息"></a>向Stream中添加消息</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XADD key [NOMKSTREAM] [MAXLEN | MINID [= | ~] threshold [LIMIT count]] * | id field value [field value ...]</span><br></pre></td></tr></table></figure>
 
 <p>input: </p>
 <p>XADD geekhour * course redis &#x2F;&#x2F;  * 表示让redis自己指定id，同时保证id是自增的</p>
@@ -243,7 +220,7 @@
 <p> “1693972263302-0”</p>
 <p>XADD geekhour * course docker</p>
 <p>“1693972270408-0”</p>
-<h5 id="指定ID添加消息"><a href="#指定ID添加消息" class="headerlink" title="指定ID添加消息"></a>指定ID添加消息</h5><p>id格式是：时间戳-序列号</p>
+<h5 id="指定ID添加消息"><a href="#指定ID添加消息" class="headerlink" title="指定ID添加消息"></a>指定ID添加消息</h5><p>自动生成的消息 ID 由毫秒时间戳和序号组成。同一毫秒写入的多条消息，靠后半段的序号区分。</p>
 <p>XADD geekhour 1-0 course git</p>
 <p>XADD geekhour 2-0 course docker</p>
 <p>XADD geekhour 3-0 course docker</p>
@@ -255,15 +232,13 @@
 <p>(integer) 3</p>
 <h4 id="查看消息的详细内容"><a href="#查看消息的详细内容" class="headerlink" title="查看消息的详细内容"></a>查看消息的详细内容</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XRANGE key start end [COUNT count]</span><br></pre></td></tr></table></figure>
 
-<p>可以用 - + 代表全体</p>
+<p>用 − 和 + 分别表示范围的起点和终点，就能按顺序读出当前流中的全部消息。</p>
 <p>XRANGE geekhour - +</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/image-20230906115452722.png" alt="image-20230906115452722"></p>
 <h4 id="删除消息"><a href="#删除消息" class="headerlink" title="删除消息"></a>删除消息</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XDEL key id [id ...]</span><br></pre></td></tr></table></figure>
 
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/image-20230906115634274.png" alt="image-20230906115634274"></p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XTRIM key MAXLEN | MINID [= | ~] threshold [LIMIT count]</span><br></pre></td></tr></table></figure>
-
-
 
 <p>XTRIM geekhour MAXLEN 0 &#x2F;&#x2F; 表示删除所有消息</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/image-20230906115847294.png" alt="image-20230906115847294"></p>
@@ -272,7 +247,7 @@
 <p>XREAD COUNT 2 BLOCk 1000 STREAMS geekhour 0 &#x2F;&#x2F; 0 表示从头读取</p>
 <p>XREAD COUNT 2 BLOCk 1000 STREAMS geekhour 1 &#x2F;&#x2F; 1 表示从第二条消息开始读取</p>
 <p>XREAD COUNT 2 BLOCk 1000 STREAMS geekhour $ &#x2F;&#x2F; $ 表示获取从现在开始最新的消息</p>
-<p>同时这个消息可以重复读取</p>
+<p>从同一个 ID 再读一次，仍可取得保留在流里的后续消息。想接着读，就把上一批最后一条消息的完整 ID 传给下一次 XREAD。</p>
 <h4 id="创建消费者组"><a href="#创建消费者组" class="headerlink" title="创建消费者组"></a>创建消费者组</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XGROUP CREATE key group id | $ [MKSTREAM] [ENTRIESREAD entries-read]</span><br></pre></td></tr></table></figure>
 
 <p>XGROUP CREATE geekhour group1 0 &#x2F;&#x2F; 创建一个名为group1的消费者组，0 是id</p>

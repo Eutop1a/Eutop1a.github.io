@@ -180,3 +180,5 @@ figure.highlight{position:relative;padding:14px 0}
 
 .prose{scroll-margin-top:22px;overflow-anchor:none}.prose[tabindex="-1"]:focus{outline:none}
 #hexo-blog-encrypt form button{display:block;margin:18px auto 0;background:var(--accent);color:var(--bg);font-size:16px;padding:7px 24px;border-radius:7px}
+
+.friends-intro{color:var(--body)}.friends span{color:var(--dim);font:12px var(--mono);margin-left:5px}.friends a:hover span{color:var(--accent)}.friends small{margin-top:3px;font-size:14px}.friends img{flex:none}

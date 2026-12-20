@@ -56,7 +56,7 @@
   
   <div class="prose"><p>写 SQL 时，我常常能说出想要什么结果，却拿不准表达式该怎么写。这里把练习中漏掉的小细节按语法拆开，先从不需要建表的常量和运算开始。</p>
 <h2 id="从表达式到查询"><a href="#从表达式到查询" class="headerlink" title="从表达式到查询"></a>从表达式到查询</h2><p>所有示例均来自于<a target="_blank" rel="noopener" href="http://sqlmother.yupi.icu/#/learn">SQL之母 - SQL自学网站 (yupi.icu)</a></p>
-<h3 id="1、常量和运算"><a href="#1、常量和运算" class="headerlink" title="1、常量和运算"></a>1、常量和运算</h3><h4 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h4><p>假设有一张名为 <code>orders</code> 的数据表，它存储了订单信息，包括订单编号（order_id）、商品单价（unit_price）、购买数量（quantity）等：</p>
+<h3 id="1、常量和运算"><a href="#1、常量和运算" class="headerlink" title="1、常量和运算"></a>1、常量和运算</h3><h4 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h4><p>先看一张订单表。每行记录订单编号、单价和购买数量。</p>
 <p>数据表<code>orders</code>：</p>
 <table>
 <thead>
@@ -87,8 +87,7 @@
 <td>4</td>
 </tr>
 </tbody></table>
-<p>现在，我们需要计算每个订单的总金额（total_amount），即商品单价（unit_price）乘以购买数量（quantity）。</p>
-<p>SQL 查询语句如下：</p>
+<p>第一笔订单的单价是 10，买了 5 件，金额应当是 50。用这行数据就能检验表达式有没有写对。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> order_id, unit_price, quantity, unit_price <span class="operator">*</span> quantity <span class="keyword">as</span> total_amount <span class="keyword">from</span> orders;</span><br></pre></td></tr></table></figure>
 
 <p>查询结果如下，其中 total_amount 是计算出来的新列：</p>
@@ -126,10 +125,10 @@
 <td>100.00</td>
 </tr>
 </tbody></table>
-<p>此外，SQL 可以直接把常量作为列名，比如执行下列 SQL 语句：</p>
+<p>常量也可以直接出现在 SELECT 的结果列中。即使没有 FROM，下面的表达式也能单独求值。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> <span class="number">200</span>, <span class="string">&#x27;篮球&#x27;</span> <span class="keyword">as</span> hobby;</span><br></pre></td></tr></table></figure>
 
-<p>查询结果如下：</p>
+<p><strong>结果</strong></p>
 <table>
 <thead>
 <tr>
@@ -142,14 +141,14 @@
 <td>篮球</td>
 </tr>
 </tbody></table>
-<h3 id="2、模糊查询"><a href="#2、模糊查询" class="headerlink" title="2、模糊查询"></a>2、模糊查询</h3><p>模糊查询是一种特殊的条件查询，它允许我们根据模式匹配来查找符合特定条件的数据，可以使用 LIKE 关键字实现模糊查询。</p>
-<p>在 LIKE 模糊查询中，我们使用通配符来代表零个或多个字符，从而能够快速地找到匹配的数据。</p>
+<h3 id="2、模糊查询"><a href="#2、模糊查询" class="headerlink" title="2、模糊查询"></a>2、模糊查询</h3><p>如果只记得员工姓名中有个“张”字，就很难用等号查询。这时可以把确定的部分保留下来，用 LIKE 表示其余位置允许变化。</p>
+<p>这两个通配符很容易混用，区别在于它们能占多少个字符。</p>
 <p>有如下 2 种通配符：</p>
 <ul>
 <li>百分号（%）：表示任意长度的任意字符序列。</li>
 <li>下划线（_）：表示任意单个字符。</li>
 </ul>
-<p>模糊查询的应用场景：假设你是一名侦探，你需要根据目标人物的一部分线索信息来找到匹配的目标，比如你可以根据目标的名字中包含的关键字或字符来查找。</p>
+<p>例如，“张%”把姓张的人选出来，“%张%”连名字中间带张的人也会选中。</p>
 <h4 id="示例-1"><a href="#示例-1" class="headerlink" title="示例"></a>示例</h4><p>假设有一张名为<code>employees</code>的数据表，它存储了员工信息，包括员工姓名（name）、年龄（age）、职位（position）等：</p>
 <p>数据表<code>employees</code>：</p>
 <table>
@@ -206,9 +205,9 @@
 <p>比如使用 LIKE 模糊查询来找出姓名（name）中不包含关键字 “李” 的员工信息：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> name, age, position <span class="keyword">from</span> employees <span class="keyword">where</span> name <span class="keyword">not</span> <span class="keyword">like</span> <span class="string">&#x27;%李%&#x27;</span>;</span><br></pre></td></tr></table></figure>
 
-<h3 id="3、去重"><a href="#3、去重" class="headerlink" title="3、去重"></a>3、去重</h3><p>在数据表中，可能存在重复的数据记录，但如果我们想要过滤掉重复的记录，只保留不同的记录，就要使用 SQL 的去重功能。</p>
-<p>在 SQL 中，我们可以使用 <code>DISTINCT</code> 关键字来实现去重操作。</p>
-<p>举个应用场景：假设你是班长，要统计班级中有哪些不同的学生，而不关心他们重复出现的次数，就可以使用去重。</p>
+<h3 id="3、去重"><a href="#3、去重" class="headerlink" title="3、去重"></a>3、去重</h3><p>一个班有很多学生，同一名学生又可能参加多次考试。要列出参加考试的班级，每个班级只需出现一次。</p>
+<p>把 DISTINCT 放在 SELECT 后面，数据库就会合并结果中完全相同的行。</p>
+<p>这里最值得留意的是选择了哪些列。多选一列，去重结果就可能变化。</p>
 <h4 id="示例-2"><a href="#示例-2" class="headerlink" title="示例"></a>示例</h4><p>假设有一张名为<code>students</code>的数据表，它存储了学生信息，包括学生姓名（name）、班级ID（class_id）、考试编号（exam_num）、成绩（score）等：</p>
 <p>数据表<code>students</code>：</p>
 <table>
@@ -262,14 +261,12 @@
 <td>2</td>
 </tr>
 </tbody></table>
-<p>除了按照单字段去重外，<code>DISTINCT</code> 关键字还支持根据多个字段的组合来进行去重操作，确保多个字段的组合是唯一的。</p>
+<p>同时选班级和考试编号时，每个“班级、考试编号”组合保留一行。同一个班参加两场考试，就会出现两次。</p>
 <p>示例语法如下：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">distinct</span> 字段<span class="number">1</span>, 字段<span class="number">2</span>, 字段<span class="number">3</span>, ...</span><br></pre></td></tr></table></figure>
 
-<h3 id="4、排序"><a href="#4、排序" class="headerlink" title="4、排序"></a>4、排序</h3><p>在查询数据时，我们有时希望对结果按照某个字段的值进行排序，以便更好地查看数据。</p>
-<p>在 SQL 中，我们可以使用 <code>ORDER BY</code> 关键字来实现排序操作。<code>ORDER BY</code> 后面跟上需要排序的字段，</p>
-<p>可以选择<u>升序（ASC）或降序（DESC）排列</u>。</p>
-<p>SQL默认是升序排列，如果直接order by element 的话，默认就是按照element字段的数据升序排列</p>
+<h3 id="4、排序"><a href="#4、排序" class="headerlink" title="4、排序"></a>4、排序</h3><p>排成绩表时，我通常先按成绩从高到低排。两个人同分怎么办？再指定一个次要排序字段，结果就容易核对了。</p>
+<p>把排序字段依次写在 ORDER BY 后面。ASC 表示升序，DESC 表示降序。每一列都能单独指定方向，省略时默认升序。</p>
 <h4 id="示例-3"><a href="#示例-3" class="headerlink" title="示例"></a>示例</h4><p>假设有一张名为 <code>students</code> 的数据表，它存储了学生信息，包括学生姓名（name）、年龄（age）和成绩（score）等：</p>
 <p>数据表 <code>students</code> ：</p>
 <table>
@@ -358,10 +355,10 @@
 <p>示例语法如下：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">order</span> <span class="keyword">by</span> 字段<span class="number">1</span> [升序<span class="operator">/</span>降序], 字段<span class="number">2</span> [升序<span class="operator">/</span>降序], ...</span><br></pre></td></tr></table></figure>
 
-<h3 id="5、截断和偏移"><a href="#5、截断和偏移" class="headerlink" title="5、截断和偏移"></a>5、截断和偏移</h3><p>在 SQL 中，我们使用 <code>LIMIT</code> 关键字来实现数据的截断和偏移。</p>
+<h3 id="5、截断和偏移"><a href="#5、截断和偏移" class="headerlink" title="5、截断和偏移"></a>5、截断和偏移</h3><p>分页要回答两个问题：跳过多少行，接下来取多少行？先约定稳定的排序，再使用 LIMIT，翻页时才不容易碰到重复记录。</p>
 <p>截断和偏移的一个典型的应用场景是分页，即网站内容很多时，用户可以根据页号每次只看部分数据。</p>
 <p>– LIMIT 后跟 2 个整数，依次表示从第几条数据开始、一次获取几条</p>
-<p>注意 limit 2, 2 表示的是从下标为2的那一条数据开始，一次获取2条，下标默认是从0开始的</p>
+<p>这里使用 MySQL 的逗号写法。<code>LIMIT 2, 2</code> 跳过前两行，返回第 3、4 行。前一个 2 是偏移量，后一个 2 是条数。</p>
 <h4 id="示例-4"><a href="#示例-4" class="headerlink" title="示例"></a>示例</h4><p>假设有一张名为 <code>tasks</code> 的数据表，它存储了待办事项信息，包括任务名称（task_name）和截止日期（due_date）等。</p>
 <p>数据表<code>tasks</code>：</p>
 <table>
@@ -425,8 +422,8 @@
 <td>2023-08-15</td>
 </tr>
 </tbody></table>
-<h3 id="6、条件分支"><a href="#6、条件分支" class="headerlink" title="6、条件分支"></a>6、条件分支</h3><p>条件分支 <code>case when</code> 是 SQL 中用于根据条件进行分支处理的语法。它类似于其他编程语言中的 if else 条件判断语句，允许我们根据不同的条件选择不同的结果返回。</p>
-<p>使用 <code>case when</code> 可以在查询结果中根据特定的条件动态生成新的列或对现有的列进行转换。</p>
+<h3 id="6、条件分支"><a href="#6、条件分支" class="headerlink" title="6、条件分支"></a>6、条件分支</h3><p>读 CASE 表达式时，按顺序看每个 WHEN。第一个条件成立后，就取对应的 THEN 值。条件有重叠时，先后顺序会改变结果。</p>
+<p>如果没有任何分支命中，结果由 ELSE 决定。省略 ELSE 时，结果为 NULL。</p>
 <h4 id="示例-5"><a href="#示例-5" class="headerlink" title="示例"></a>示例</h4><p>假设有一个学生表 <code>student</code>，包含以下字段：<code>name</code>（姓名）、<code>age</code>（年龄）。数据如下：</p>
 <table>
 <thead>
@@ -489,7 +486,7 @@
 <p>返回结果应包含学生的姓名（name）和年龄等级（age_level），并按姓名升序排序。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> name,</span><br><span class="line">    <span class="keyword">case</span> <span class="keyword">when</span> (age <span class="operator">&gt;</span> <span class="number">60</span>) <span class="keyword">then</span> <span class="string">&#x27;老同学&#x27;</span> </span><br><span class="line">         <span class="keyword">when</span> (age <span class="operator">&gt;</span> <span class="number">20</span>) <span class="keyword">then</span> <span class="string">&#x27;年轻&#x27;</span> <span class="keyword">else</span> <span class="string">&#x27;小同学&#x27;</span> <span class="keyword">end</span> <span class="keyword">as</span> age_level</span><br><span class="line">    <span class="keyword">from</span> student <span class="keyword">order</span> <span class="keyword">by</span> name <span class="keyword">asc</span>;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<h3 id="7、时间函数"><a href="#7、时间函数" class="headerlink" title="7、时间函数"></a>7、时间函数</h3><p>在 SQL 中，时间函数是用于处理日期和时间的特殊函数。它们允许我们在查询中操作和处理日期、时间、日期时间数据，从而使得在数据库中进行时间相关的操作变得更加方便和灵活。</p>
+<h3 id="7、时间函数"><a href="#7、时间函数" class="headerlink" title="7、时间函数"></a>7、时间函数</h3><p>订单的下单日期和下单时刻分开存放。先看想得到的结果需要精确到哪一位，再选日期、时刻或日期时间函数。这里的函数名沿用练习所用的数据库方言。</p>
 <p>常用的时间函数有：</p>
 <ul>
 <li>DATE：获取当前日期</li>
@@ -551,7 +548,7 @@
 <p>注意，这里的日期、日期时间和时间将根据当前的系统时间来生成，实际运行结果可能会因为当前时间而不同。</p>
 </blockquote>
 <p>还有很多时间函数，比如计算两个日期的相差天数、获取当前日期对应的毫秒数等，实际运用时自行查阅即可，此处不做赘述。</p>
-<p>在 SQL 中，字符串处理是一类用于处理文本数据的函数。它们允许我们对字符串进行各种操作，如转换大小写、计算字符串长度以及搜索和替换子字符串等。字符串处理函数可以帮助我们在数据库中对字符串进行加工和转换，从而满足不同的需求。</p>
+<p>处理员工姓名时，转换大小写、截取一段文字和计算长度常常连在一起。碰到中文，尤其要分清返回的是字节数还是字符数。</p>
 <h3 id="8、字符串处理"><a href="#8、字符串处理" class="headerlink" title="8、字符串处理"></a>8、字符串处理</h3><h4 id="示例-7"><a href="#示例-7" class="headerlink" title="示例"></a>示例</h4><p>假设有一个员工表 <code>employees</code>，包含以下字段：<code>id</code>（员工编号）、<code>name</code>（员工姓名）。数据如下：</p>
 <table>
 <thead>
@@ -661,7 +658,7 @@
 <td>鸡哥</td>
 </tr>
 </tbody></table>
-<h3 id="9、聚合函数"><a href="#9、聚合函数" class="headerlink" title="9、聚合函数"></a>9、聚合函数</h3><p>在 SQL 中，聚合函数是一类用于对数据集进行 <strong>汇总计算</strong> 的特殊函数。它们可以对一组数据执行诸如计数、求和、平均值、最大值和最小值等操作。聚合函数通常在 SELECT 语句中配合 GROUP BY 子句使用，用于对分组后的数据进行汇总分析。</p>
+<h3 id="9、聚合函数"><a href="#9、聚合函数" class="headerlink" title="9、聚合函数"></a>9、聚合函数</h3><p>前面每笔订单各占一行。现在把整张表看成一组，问三个问题：一共有多少笔订单？总额是多少？平均每笔花了多少？它们分别对应 COUNT、SUM 和 AVG。</p>
 <p>常见的聚合函数包括：</p>
 <ul>
 <li>COUNT：计算指定列的行数或非空值的数量。</li>
@@ -670,7 +667,7 @@
 <li>MAX：找出指定列的最大值。</li>
 <li>MIN：找出指定列的最小值。</li>
 </ul>
-<h4 id="示例-8"><a href="#示例-8" class="headerlink" title="示例"></a>示例</h4><p>假设有一个订单表 <code>orders</code>，包含以下字段：<code>order_id</code>（订单号）、<code>customer_id</code>（客户编号）、<code>amount</code>（订单金额）。数据如下：</p>
+<h4 id="示例-8"><a href="#示例-8" class="headerlink" title="示例"></a>示例</h4><p>这张订单表里，同一位顾客可以出现多次。对照顾客编号和金额两列，就能手算出每组的结果。</p>
 <table>
 <thead>
 <tr>
@@ -742,10 +739,10 @@
 <td>500</td>
 </tr>
 </tbody></table>
-<h3 id="10、单字段分组"><a href="#10、单字段分组" class="headerlink" title="10、单字段分组"></a>10、单字段分组</h3><p>在 SQL 中，分组聚合是一种对数据进行分类并对每个分类进行聚合计算的操作。它允许我们按照指定的列或字段对数据进行分组，然后对每个分组应用聚合函数，如 COUNT、SUM、AVG 等，以获得分组后的汇总结果。</p>
+<h3 id="10、单字段分组"><a href="#10、单字段分组" class="headerlink" title="10、单字段分组"></a>10、单字段分组</h3><p>把上一节的问题改成“每位顾客各花了多少钱”，就需要按顾客拆开订单，再对每一组分别求和。一位顾客有多少笔订单，汇总后也只占一行。</p>
 <p>举个例子：某个学校可以按照班级将学生分组，并对每个班级进行统计。查看每个班级有多少学生、每个班级的平均成绩。这样我们就能够对学校各班的学生情况有一个整体的了解，而不是单纯看个别学生的信息。</p>
 <p>在 SQL 中，通常使用 <code>GROUP BY</code> 关键字对数据进行分组。</p>
-<h4 id="示例-9"><a href="#示例-9" class="headerlink" title="示例"></a>示例</h4><p>假设有一个订单表 <code>orders</code>，包含以下字段：<code>order_id</code>（订单号）、<code>customer_id</code>（客户编号）、<code>amount</code>（订单金额）。数据如下：</p>
+<h4 id="示例-9"><a href="#示例-9" class="headerlink" title="示例"></a>示例</h4><p>这张订单表里，同一位顾客可以出现多次。对照顾客编号和金额两列，就能手算出每组的结果。</p>
 <table>
 <thead>
 <tr>
@@ -819,7 +816,7 @@
 <td>1</td>
 </tr>
 </tbody></table>
-<h3 id="11、多字段分组"><a href="#11、多字段分组" class="headerlink" title="11、多字段分组"></a>11、多字段分组</h3><p>有时，单字段分组并不能满足我们的需求，比如想统计学校里每个班级每次考试的学生情况，这时就可以使用多字段分组。</p>
+<h3 id="11、多字段分组"><a href="#11、多字段分组" class="headerlink" title="11、多字段分组"></a>11、多字段分组</h3><p>如果还想知道每位顾客在每种商品上花了多少钱，光按顾客分组就会把不同商品混在一起。把商品编号也加入分组条件，结果里每行就对应一对顾客和商品。</p>
 <p>多字段分组和单字段分组的实现方式几乎一致，使用 <code>GROUP BY</code> 语法即可。</p>
 <h4 id="示例-10"><a href="#示例-10" class="headerlink" title="示例"></a>示例</h4><p>假设有一个订单表 <code>orders</code>，包含以下字段：<code>order_id</code>（订单号）、<code>product_id</code>（商品编号）、<code>customer_id</code>（客户编号）、<code>amount</code>（订单金额）。</p>
 <p>数据如下：</p>
@@ -896,9 +893,9 @@
 <td>50</td>
 </tr>
 </tbody></table>
-<h3 id="12、having-子句"><a href="#12、having-子句" class="headerlink" title="12、having 子句"></a>12、having 子句</h3><p>在 SQL 中，HAVING 子句用于在分组聚合后对分组进行过滤。它允许我们对分组后的结果进行条件筛选，只保留满足特定条件的分组。</p>
+<h3 id="12、having-子句"><a href="#12、having-子句" class="headerlink" title="12、having 子句"></a>12、having 子句</h3><p>筛选单笔金额超过 100 的订单，用 WHERE。筛选累计消费超过 100 的顾客，要等每位顾客的总额算出来，再用 HAVING。两种写法的区别在于筛选发生在哪一步。</p>
 <p>HAVING 子句与条件查询 WHERE 子句的区别在于，WHERE 子句用于在 <strong>分组之前</strong> 进行过滤，而 HAVING 子句用于在 <strong>分组之后</strong> 进行过滤。</p>
-<h4 id="示例-11"><a href="#示例-11" class="headerlink" title="示例"></a>示例</h4><p>假设有一个订单表 <code>orders</code>，包含以下字段：<code>order_id</code>（订单号）、<code>customer_id</code>（客户编号）、<code>amount</code>（订单金额）。数据如下：</p>
+<h4 id="示例-11"><a href="#示例-11" class="headerlink" title="示例"></a>示例</h4><p>这张订单表里，同一位顾客可以出现多次。对照顾客编号和金额两列，就能手算出每组的结果。</p>
 <table>
 <thead>
 <tr>
@@ -965,9 +962,9 @@
 </tr>
 </tbody></table>
 <h3 id="13、关联查询-cross-join"><a href="#13、关联查询-cross-join" class="headerlink" title="13、关联查询 - cross join"></a>13、关联查询 - cross join</h3><p>在之前的教程中，我们所有的查询操作都是在单个数据表中进行的。但有时，我们可能希望在单张表的基础上，获取更多额外数据，比如获取学生表中学生所属的班级信息等。这时，就需要使用关联查询。</p>
-<p>在 SQL 中，关联查询是一种用于联合多个数据表中的数据的查询方式。</p>
+<p>把每个员工和每个部门各配一次，会得到多少行？如果两张表分别有 4 行和 3 行，CROSS JOIN 就产生 12 行。可以先算行数，再核对下面的结果。</p>
 <p>其中，<code>CROSS JOIN</code> 是一种简单的关联查询，不需要任何条件来匹配行，它直接将左表的 <strong>每一行</strong> 与右表的 <strong>每一行</strong> 进行组合，返回的结果是两个表的笛卡尔积。</p>
-<h4 id="示例-12"><a href="#示例-12" class="headerlink" title="示例"></a>示例</h4><p>假设有一个员工表 <code>employees</code>，包含以下字段：<code>emp_id</code>（员工编号）、<code>emp_name</code>（员工姓名）、<code>department</code>（所属部门）、<code>salary</code>（工资）。数据如下：</p>
+<h4 id="示例-12"><a href="#示例-12" class="headerlink" title="示例"></a>示例</h4><p>员工表里记录了员工编号、姓名、所属部门和工资。</p>
 <table>
 <thead>
 <tr>
@@ -996,7 +993,7 @@
 <td>4500</td>
 </tr>
 </tbody></table>
-<p>假设还有一个部门表 <code>departments</code>，包含以下字段：<code>department</code>（部门名称）、<code>manager</code>（部门经理）、<code>location</code>（所在地）。数据如下：</p>
+<p>部门表补充了每个部门的经理和办公地点。</p>
 <table>
 <thead>
 <tr>
@@ -1024,7 +1021,7 @@
 <p>使用 CROSS JOIN 进行关联查询，将员工表和部门表的所有行组合在一起，获取员工姓名、工资、部门名称和部门经理，示例 SQL 代码如下：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> e.emp_name, e.salary, e.department, d.manager</span><br><span class="line"><span class="keyword">FROM</span> employees e</span><br><span class="line"><span class="keyword">CROSS</span> <span class="keyword">JOIN</span> departments d;</span><br></pre></td></tr></table></figure>
 
-<p>注意，在多表关联查询的 SQL 中，我们最好在选择字段时指定字段所属表的名称（比如 e.emp_name），还可以通过给表起别名（比如 employees e）来简化 SQL 语句。</p>
+<p>两张表都有 department 字段。给表取短别名，再把别名写在列名前面，读到每一列时就知道它来自哪里。</p>
 <p>查询结果：</p>
 <table>
 <thead>
@@ -1090,9 +1087,9 @@
 <td>王五</td>
 </tr>
 </tbody></table>
-<h3 id="14、关联查询-inner-join"><a href="#14、关联查询-inner-join" class="headerlink" title="14、关联查询 - inner join"></a>14、关联查询 - inner join</h3><p>在 SQL 中，INNER JOIN 是一种常见的关联查询方式，它根据两个表之间的关联条件，将满足条件的行组合在一起。</p>
-<p>注意，INNER JOIN 只返回两个表中满足关联条件的交集部分，即在两个表中都存在的匹配行。</p>
-<h4 id="示例-13"><a href="#示例-13" class="headerlink" title="示例"></a>示例</h4><p>假设有一个员工表 <code>employees</code>，包含以下字段：<code>emp_id</code>（员工编号）、<code>emp_name</code>（员工姓名）、<code>department</code>（所属部门）、<code>salary</code>（工资）。数据如下：</p>
+<h3 id="14、关联查询-inner-join"><a href="#14、关联查询-inner-join" class="headerlink" title="14、关联查询 - inner join"></a>14、关联查询 - inner join</h3><p>沿用上一节的员工和部门两张表。这次只关心员工实际所属的部门，所以要让两边的部门名称相等。</p>
+<p>如果右表里有两个同名部门，一名员工就会匹配两次。核对关联结果时，别忘了检查关联列是否唯一。</p>
+<h4 id="示例-13"><a href="#示例-13" class="headerlink" title="示例"></a>示例</h4><p>员工表里记录了员工编号、姓名、所属部门和工资。</p>
 <table>
 <thead>
 <tr>
@@ -1121,7 +1118,7 @@
 <td>4500</td>
 </tr>
 </tbody></table>
-<p>假设还有一个部门表 <code>departments</code>，包含以下字段：<code>department</code>（部门名称）、<code>manager</code>（部门经理）、<code>location</code>（所在地）。数据如下：</p>
+<p>部门表补充了每个部门的经理和办公地点。</p>
 <table>
 <thead>
 <tr>
@@ -1154,7 +1151,7 @@
 <p>使用 INNER JOIN 进行关联查询，根据员工表和部门表之间的公共字段 <code>部门名称（department）</code> 进行匹配，将员工的姓名、工资以及所属部门和部门经理组合在一起：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> e.emp_name, e.salary, e.department, d.manager</span><br><span class="line"><span class="keyword">FROM</span> employees e</span><br><span class="line"><span class="keyword">JOIN</span> departments d <span class="keyword">ON</span> e.department <span class="operator">=</span> d.department;</span><br></pre></td></tr></table></figure>
 
-<p>查询结果如下：</p>
+<p><strong>结果</strong></p>
 <table>
 <thead>
 <tr>
@@ -1183,10 +1180,10 @@
 <td>王五</td>
 </tr>
 </tbody></table>
-<p>我们会发现，使用 INNER_JOIN 后，只有两个表之间存在对应关系的数据才会被放到查询结果中。</p>
-<h3 id="15、关联查询-outer-join"><a href="#15、关联查询-outer-join" class="headerlink" title="15、关联查询 - outer join"></a>15、关联查询 - outer join</h3><p>在 SQL 中，OUTER JOIN 是一种关联查询方式，它根据指定的关联条件，将两个表中满足条件的行组合在一起，并 <strong>包含没有匹配的行</strong> 。</p>
-<p>在 OUTER JOIN 中，包括 LEFT OUTER JOIN 和 RIGHT OUTER JOIN 两种类型，它们分别表示查询左表和右表的所有行（即使没有被匹配），再加上满足条件的交集部分。</p>
-<h4 id="示例-14"><a href="#示例-14" class="headerlink" title="示例"></a>示例</h4><p>假设有一个员工表 <code>employees</code>，包含以下字段：<code>emp_id</code>（员工编号）、<code>emp_name</code>（员工姓名）、<code>department</code>（所属部门）、<code>salary</code>（工资）。数据如下：</p>
+<p>对照原表，没能匹配到部门的员工从结果里消失了。要保留这些人，就得换一种连接方式。</p>
+<h3 id="15、关联查询-outer-join"><a href="#15、关联查询-outer-join" class="headerlink" title="15、关联查询 - outer join"></a>15、关联查询 - outer join</h3><p>做员工名册时，即使部门资料暂时缺失，也应当保留这名员工。用员工表作为左表做 LEFT JOIN，缺失的部门信息会显示为 NULL。</p>
+<p>记住要保留哪一边即可。LEFT JOIN 保留左表全部行，RIGHT JOIN 保留右表全部行。</p>
+<h4 id="示例-14"><a href="#示例-14" class="headerlink" title="示例"></a>示例</h4><p>员工表里记录了员工编号、姓名、所属部门和工资。</p>
 <table>
 <thead>
 <tr>
@@ -1215,7 +1212,7 @@
 <td>4500</td>
 </tr>
 </tbody></table>
-<p>假设还有一个部门表 <code>departments</code>，包含以下字段：<code>department</code>（部门名称）、<code>manager</code>（部门经理）、<code>location</code>（所在地）。数据如下：</p>
+<p>部门表补充了每个部门的经理和办公地点。</p>
 <table>
 <thead>
 <tr>
@@ -1348,12 +1345,12 @@
 <td>China</td>
 </tr>
 </tbody></table>
-<p>现在，我们希望查询出 <strong>存在订单的</strong> 客户姓名和订单金额。</p>
-<p>使用 exists 子查询的方式，SQL 代码如下：</p>
+<p>先用 EXISTS 回答“这位顾客下过单吗”。它只检查子查询能否找到至少一行。要同时显示具体的订单金额，还需要让外层查询取得相应的订单列。</p>
+<p><strong>原例勘误</strong>　下面保留了练习时的写法。customers 表中没有 total_amount，直接运行会报列不存在。只想查哪些顾客下过单，把第一行查询改成 <code>SELECT name</code> 即可。</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 主查询</span></span><br><span class="line"><span class="keyword">SELECT</span> name, total_amount</span><br><span class="line"><span class="keyword">FROM</span> customers</span><br><span class="line"><span class="keyword">WHERE</span> <span class="keyword">EXISTS</span> (</span><br><span class="line">    <span class="comment">-- 子查询</span></span><br><span class="line">    <span class="keyword">SELECT</span> <span class="number">1</span></span><br><span class="line">    <span class="keyword">FROM</span> orders</span><br><span class="line">    <span class="keyword">WHERE</span> orders.customer_id <span class="operator">=</span> customers.customer_id</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
 
-<p>上述语句中，先遍历客户信息表的每一行，获取到客户编号；然后执行子查询，从订单表中查找该客户编号是否存在，如果存在则返回结果。</p>
-<p>查询结果如下：</p>
+<p>用 Alice 验算一下。她的编号 101 在订单表中出现两次，EXISTS 只回答一次“有”，因此只查姓名时，Alice、Bob 和 Charlie 各出现一次。若按顾客编号连接两张表，Alice 则有两笔订单，分别为 200 和 120。</p>
+<p><strong>原笔记中的结果表</strong>（漏掉了 Alice 的第二笔订单，不能当作上面查询的输出）</p>
 <table>
 <thead>
 <tr>
@@ -1374,7 +1371,7 @@
 <td>500</td>
 </tr>
 </tbody></table>
-<p>和 exists 相对的是 not exists，用于查找不满足存在条件的记录。</p>
+<p>反过来，想找从未下过单的顾客，只要把条件改成 NOT EXISTS。这组数据里只有编号 104 的赵二符合。</p>
 </div>
   <div class="neighbors">
     <a href="/2023/04/25/2023%E9%98%BF%E9%87%8C%E4%BA%91ctf%E5%A4%8D%E7%8E%B0/">← 2023 阿里云 CTF 复现</a>

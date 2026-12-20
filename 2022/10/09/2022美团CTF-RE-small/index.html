@@ -50,8 +50,10 @@
   
   
   <div class="prose"><p>美团 CTF 的逆向部分，我把 Small 单独记成了这一篇。保留比赛时的笔记顺序，方便以后对照原题回看。</p>
-<h1 id="2022-美团-MT-CTF"><a href="#2022-美团-MT-CTF" class="headerlink" title="2022 美团 MT-CTF"></a>2022 美团 MT-CTF</h1><h2 id="Small"><a href="#Small" class="headerlink" title="Small"></a>Small</h2><p>借鉴：[<a target="_blank" rel="noopener" href="https://bbs.pediy.com/thread-274448.htm">原创]2022MT-CTF Re-茶余饭后-看雪论坛-安全社区|安全招聘|bbs.pediy.com</a></p>
-<p>在做题的时候看到是ELF文件，直接尝试在Ubuntu上面运行，但是提示段错误。然后用IDA64打开，一直报错。想怎么修复ELF头，让他能直接运行，也有大佬提示试试看是不是shellcode，但是都失败了，看到了wp人都傻了。</p>
+<h1 id="2022-美团-MT-CTF"><a href="#2022-美团-MT-CTF" class="headerlink" title="2022 美团 MT-CTF"></a>2022 美团 MT-CTF</h1><h2 id="Small"><a href="#Small" class="headerlink" title="Small"></a>Small</h2><p>赛后参考了看雪论坛的 <a target="_blank" rel="noopener" href="https://bbs.pediy.com/thread-274448.htm">《2022 MT-CTF Re》</a>。</p>
+<p>看到 ELF 的第一反应，是把它放到 Ubuntu 上跑一遍。结果只等来一句“段错误”。换到 IDA64，报错又接二连三地弹出来。</p>
+<p>当时我一直惦记着把文件头修好，觉得只要程序能正常跑起来，题就能接着做了。也有人提醒我，或许一开始就认错了文件的性质。两个方向我都试过，还是没能往下走。</p>
+<p>读完赛后的题解，我才意识到自己在第一步上耗了多久。下面的记录从那次复盘开始。</p>
 <p>首先用IDA64, 二进制模式打开</p>
 <p>然后在0x68处按C反汇编，</p>
 <p><img src="https://renovice-1311449499.cos.ap-chongqing.myqcloud.com/img/image-20220920194825703.png" alt="image-20220920194825703"></p>

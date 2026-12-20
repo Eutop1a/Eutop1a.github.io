@@ -1,1050 +1,267 @@
 
-
-<!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/Back.jpg">
-  <link rel="icon" href="/img/Back.jpg">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="Eutop1a">
-  <meta name="keywords" content="">
-  
-    <meta name="description" content="Eutop1a">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Eutop1a">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="Eutop1a">
-<meta property="og:description" content="Eutop1a">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="Eutop1a">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eutop1a</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"6pUwop9tNFxd6Q6rYe3f1kQs-MdYXbMMI","app_key":"hDKkIoSEagPcJCUvmd3oI6Sh","server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-    
-  
-
-
-
-  
+  <meta name="description" content="记录逆向工程、编程与生活。">
+  <link rel="canonical" href="https://eutop1a.github.io/index.html">
+  <link rel="icon" type="image/svg+xml" href="/cat.svg">
+  <script>try{document.documentElement.dataset.mode=localStorage.getItem('ember-mode')||'light'}catch{}</script>
+  <link rel="stylesheet" href="/ember.css">
+  <script defer src="/ember.js"></script>
 <meta name="generator" content="Hexo 6.3.0"></head>
-
-
-<body>
-  
-
-  <header>
-    
-
-<div class="header-inner" style="height: 100vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Eutop1a&#39;s Blog</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/">
-                <i class="iconfont icon-home-fill"></i>
-                <span>Home</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>Archives</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/">
-                <i class="iconfont icon-category-fill"></i>
-                <span>Categories</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>Tags</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/">
-                <i class="iconfont icon-user-fill"></i>
-                <span>About</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/links/">
-                <i class="iconfont icon-link-fill"></i>
-                <span>Links</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/R-C.jpg') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="Nothing in life is to be feared. It is only to be understood."></span>
-          
-        </div>
-
-        
-      </div>
-
+<body id="top">
+  <header class="shell bar">
+    <a class="brand" href="/"><img src="/cat.svg" alt="" width="35" height="35">Eutop1a</a>
+    <nav id="nav" aria-label="主导航">
       
-        <div class="scroll-down-bar">
-          <i class="iconfont icon-arrowdown"></i>
-        </div>
+        <a href="/" aria-current="page">首页</a>
       
+        <a href="/archives/" >归档</a>
+      
+        <a href="/categories/" >分类</a>
+      
+        <a href="/tags/" >标签</a>
+      
+        <a href="/links/" >友链</a>
+      
+        <a href="/about/" >关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button id="search" aria-label="搜索文章" title="搜索文章 (/)"><svg class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
+</button>
+      <button id="mode" aria-label="切换明暗模式"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.8A9 9 0 0 1 10.2 3.2a9 9 0 1 0 10.6 10.6Z"/></svg>
+<svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
+      <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
     </div>
-  </div>
-</div>
-
-</div>
-
   </header>
-
-  <main>
-    
-      <div class="container nopadding-x-md">
-        <div id="board"
-          style="margin-top: 0">
-          
-          <div class="container">
-            <div class="row">
-              <div class="col-12 col-md-10 m-auto">
-                
-
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2024/01/01/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" target="_self">
-          <img src="/img/2023Sumup.jpg" srcset="/img/loading.gif" lazyload alt="2023Annual Summary">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2024/01/01/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" target="_self">
-          2023Annual Summary
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2024/01/01/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" target="_self">
-        <div>
-          password required
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2024-01-01 12:24" pubdate>
-              2024-01-01
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/Annual-Summary/" class="category-chain-item">Annual Summary</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/Annual-Summary/">#Annual Summary</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/06/RedisCheatSheet/" target="_self">
-          <img src="/img/RedisCheatSheet.jpg" srcset="/img/loading.gif" lazyload alt="RedisCheatSheet">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/06/RedisCheatSheet/" target="_self">
-          RedisCheatSheet
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/06/RedisCheatSheet/" target="_self">
-        <div>
-          如果无法查看PDF，请点击此链接进行下载。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-06 20:38" pubdate>
-              2023-09-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/Redis/" class="category-chain-item">Redis</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/pdfList/">#pdfList</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/06/MongoDBCheatSheet/" target="_self">
-          <img src="/img/MongoDBCheatSheet.jpg" srcset="/img/loading.gif" lazyload alt="MongoDBCheatSheet">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/06/MongoDBCheatSheet/" target="_self">
-          MongoDBCheatSheet
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/06/MongoDBCheatSheet/" target="_self">
-        <div>
-          如果无法查看PDF，请点击此链接进行下载。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-06 20:38" pubdate>
-              2023-09-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/Mysql/" class="category-chain-item">Mysql</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/pdfList/">#pdfList</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/06/GitCheatSheet/" target="_self">
-          <img src="/img/GitCheatSheet.jpg" srcset="/img/loading.gif" lazyload alt="GitCheatSheet">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/06/GitCheatSheet/" target="_self">
-          GitCheatSheet
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/06/GitCheatSheet/" target="_self">
-        <div>
-          如果无法查看PDF，请点击此链接进行下载。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-06 20:38" pubdate>
-              2023-09-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/Git/" class="category-chain-item">Git</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/pdfList/">#pdfList</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/06/DockerCheatSheet/" target="_self">
-          <img src="/img/DockerCheatSheet.jpg" srcset="/img/loading.gif" lazyload alt="DockerCheatSheet">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/06/DockerCheatSheet/" target="_self">
-          DockerCheatSheet
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/06/DockerCheatSheet/" target="_self">
-        <div>
-          如果无法查看PDF，请点击此链接进行下载。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-06 20:38" pubdate>
-              2023-09-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/Docker/" class="category-chain-item">Docker</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/pdfList/">#pdfList</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/06/SQLCheatSheet/" target="_self">
-          <img src="/img/SQLCheatSheet.jpg" srcset="/img/loading.gif" lazyload alt="SQLCheatSheet">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/06/SQLCheatSheet/" target="_self">
-          SQLCheatSheet
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/06/SQLCheatSheet/" target="_self">
-        <div>
-          如果无法查看PDF，请点击此链接进行下载。
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-06 20:18" pubdate>
-              2023-09-06
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/Mysql/" class="category-chain-item">Mysql</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/pdfList/">#pdfList</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/04/RedisCommendStudy/" target="_self">
-          <img src="/img/Redis.jpg" srcset="/img/loading.gif" lazyload alt="RedisCommendStudy">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/04/RedisCommendStudy/" target="_self">
-          RedisCommendStudy
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/04/RedisCommendStudy/" target="_self">
-        <div>
-          Redis常用指令1、字符串Stringredis中是使用字符串保存数值的，所以可以将数字或者布尔值也设置为value，具体的键和值都是大小写敏感的 设置一个键值对1SET key value  input: set cqupt 3Greceive: OK 获取键对应的值1GET key  input: get cquptreceive: “3G” 删除键值对1DEL key  input: de
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-04 16:03" pubdate>
-              2023-09-04
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SQL/" class="category-chain-item">SQL</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/Redis/">#Redis</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/09/04/leetcode/" target="_self">
-          <img src="/img/leetcode.jpg" srcset="/img/loading.gif" lazyload alt="leetcode">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/09/04/leetcode/" target="_self">
-          leetcode
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/09/04/leetcode/" target="_self">
-        <div>
-          day11.两数之和给定一个整数数组 nums 和一个整数目标值 target，请你在该数组中找出 和为目标值 target 的那 两个 整数，并返回它们的数组下标。 你可以假设每种输入只会对应一个答案。但是，数组中同一个元素在答案里不能重复出现。 你可以按任意顺序返回答案。 示例 1： 123输入：nums = [2,7,11,15], target = 9输出：[0,1]解释：因为 nums[
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-09-04 16:02" pubdate>
-              2023-09-04
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/algorithm/" class="category-chain-item">algorithm</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/algorithm/">#algorithm</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/08/22/SQL/" target="_self">
-          <img src="/img/SQL.jpg" srcset="/img/loading.gif" lazyload alt="SQL">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/08/22/SQL/" target="_self">
-          SQL
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/08/22/SQL/" target="_self">
-        <div>
-          SQL语法查漏补缺所有示例均来自于SQL之母 - SQL自学网站 (yupi.icu) 1、常量和运算示例假设有一张名为 orders 的数据表，它存储了订单信息，包括订单编号（order_id）、商品单价（unit_price）、购买数量（quantity）等： 数据表orders：    order_id unit_price quantity    1001 10.00 5   1002 2
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-08-22 11:13" pubdate>
-              2023-08-22
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/SQL/" class="category-chain-item">SQL</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/Redis/">#Redis</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="/2023/08/13/2022KCTF/" target="_self">
-          <img src="/img/preview.jpg" srcset="/img/loading.gif" lazyload alt="2022KCTF">
-        </a>
-      </div>
-    
-    <article class="col-12 col-md-8 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/08/13/2022KCTF/" target="_self">
-          2022KCTF
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt " href="/2023/08/13/2022KCTF/" target="_self">
-        <div>
-          签到题main函数整个函数的分析很简单，sub_7FF677E44260函数可以根据动调得到结果 1234567891011121314151617181920212223242526272829303132333435363738394041424344int __cdecl main(int argc, const char **argv, const char **envp)&#123;
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-08-13 21:38" pubdate>
-              2023-08-13
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/reverse/" class="category-chain-item">reverse</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/KCTF/">#KCTF</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-
-
-  <nav aria-label="navigation">
-    <span class="pagination" id="pagination">
-      <span class="page-number current">1</span><a class="page-number" href="/page/2/#board">2</a><a class="page-number" href="/page/3/#board">3</a><a class="extend next" rel="next" href="/page/2/#board"><i class="iconfont icon-arrowright"></i></a>
-    </span>
-  </nav>
-
-
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
+  <main class="shell">
+<section class="intro">
+  <div>
+    <h1>Hi, I'm Eutop1a<span>.</span></h1>
+    <p><span>CTF Reverser</span>记录逆向工程、编程与生活。</p>
+    <div class="social">
+      <a href="https://github.com/Eutop1a" target="_blank" rel="noopener"><svg class="icon github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.29-3.7-1.29-.5-1.28-1.22-1.62-1.22-1.62-1-.69.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.69 2.58 1.2 3.21.92.1-.72.39-1.2.7-1.48-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.5-1.4.1-2.91 0 0 .92-.3 3.02 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91a4.26 4.26 0 0 1 1.13 2.95c0 4.23-2.57 5.16-5.02 5.43.4.34.75 1 .75 2.03v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
+GitHub</a>
+      <a href="mailto:w1905700640@163.com"><svg class="icon mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+Email</a>
     </div>
   </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  <img class="desk" src="/desk.svg" width="276" height="184" alt="趴在复古电脑上睡觉的橘猫">
+</section>
+<section>
+  <div class="section-head">
+    <h2>最近文章</h2>
+    <div id="filters" aria-label="按主题筛选文章">
+      
+        <button aria-pressed="true">全部</button>
+      
+        <button aria-pressed="false">CTF</button>
+      
+        <button aria-pressed="false">笔记</button>
+      
+        <button aria-pressed="false">随笔</button>
+      
+        <button aria-pressed="false">速查表</button>
+      
     </div>
+  </div>
   
-  
-  
-  
-</div>
+  <div id="recent">
+    
+      <a class="row" href="/2024/01/22/vim-command/" data-group="笔记" >
+  <time datetime="2024-01-22">2024.01.22</time>
+  <strong>Vim 常用命令</strong>
+  <span class="label">Vim</span>
+</a>
 
+    
+      <a class="row" href="/2024/01/01/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" data-group="随笔" >
+  <time datetime="2024-01-01">2024.01.01</time>
+  <strong>2023 年度总结｜两趟火车，三本书<svg class="icon lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+</strong>
+  <span class="label">随笔</span>
+</a>
+
+    
+        <details class="collection" data-group="合集">
+          <summary class="row">
+            <time>2023.09.06</time>
+            <strong>开发速查表合集 <small>5 篇</small><i></i></strong>
+            <span class="label">PDF</span>
+          </summary>
+          <div><a href="/2023/09/06/RedisCheatSheet/">Redis 速查表</a><a href="/2023/09/06/MongoDBCheatSheet/">MongoDB 速查表</a><a href="/2023/09/06/GitCheatSheet/">Git 速查表</a><a href="/2023/09/06/DockerCheatSheet/">Docker 速查表</a><a href="/2023/09/06/SQLCheatSheet/">SQL 速查表</a></div>
+        </details>
+      
+      <a class="row" href="/2023/09/06/RedisCheatSheet/" data-group="速查表" hidden>
+  <time datetime="2023-09-06">2023.09.06</time>
+  <strong>Redis 速查表</strong>
+  <span class="label">速查表</span>
+</a>
+
+    
+      <a class="row" href="/2023/09/06/MongoDBCheatSheet/" data-group="速查表" hidden>
+  <time datetime="2023-09-06">2023.09.06</time>
+  <strong>MongoDB 速查表</strong>
+  <span class="label">速查表</span>
+</a>
+
+    
+      <a class="row" href="/2023/09/06/GitCheatSheet/" data-group="速查表" hidden>
+  <time datetime="2023-09-06">2023.09.06</time>
+  <strong>Git 速查表</strong>
+  <span class="label">速查表</span>
+</a>
+
+    
+      <a class="row" href="/2023/09/06/DockerCheatSheet/" data-group="速查表" hidden>
+  <time datetime="2023-09-06">2023.09.06</time>
+  <strong>Docker 速查表</strong>
+  <span class="label">速查表</span>
+</a>
+
+    
+      <a class="row" href="/2023/09/06/SQLCheatSheet/" data-group="速查表" hidden>
+  <time datetime="2023-09-06">2023.09.06</time>
+  <strong>SQL 速查表</strong>
+  <span class="label">速查表</span>
+</a>
+
+    
+      <a class="row" href="/2023/09/04/RedisCommendStudy/" data-group="笔记" >
+  <time datetime="2023-09-04">2023.09.04</time>
+  <strong>Redis 常用指令</strong>
+  <span class="label">Redis</span>
+</a>
+
+    
+      <a class="row" href="/2023/09/04/leetcode/" data-group="笔记" >
+  <time datetime="2023-09-04">2023.09.04</time>
+  <strong>LeetCode 刷题笔记</strong>
+  <span class="label">算法</span>
+</a>
+
+    
+      <a class="row" href="/2023/08/22/SQL/" data-group="笔记" >
+  <time datetime="2023-08-22">2023.08.22</time>
+  <strong>SQL 语法查漏补缺</strong>
+  <span class="label">SQL</span>
+</a>
+
+    
+      <a class="row" href="/2023/04/25/2023%E9%98%BF%E9%87%8C%E4%BA%91ctf%E5%A4%8D%E7%8E%B0/" data-group="CTF" >
+  <time datetime="2023-04-25">2023.04.25</time>
+  <strong>2023 阿里云 CTF 复现</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2023/04/25/%E5%B8%B8%E7%94%A8%E5%8A%A0%E5%AF%86%E7%9A%84%E8%A7%A3%E5%AF%86%E8%84%9A%E6%9C%AC/" data-group="笔记" >
+  <time datetime="2023-04-25">2023.04.25</time>
+  <strong>常用加密的解密脚本</strong>
+  <span class="label">Crypto</span>
+</a>
+
+    
+      <a class="row" href="/2023/04/01/2023XCTF-Final/" data-group="CTF" >
+  <time datetime="2023-04-01">2023.04.01</time>
+  <strong>2023 XCTF Final</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2023/03/06/PE%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F%E5%AD%A6%E4%B9%A0/" data-group="笔记" >
+  <time datetime="2023-03-06">2023.03.06</time>
+  <strong>PE 文件格式学习</strong>
+  <span class="label">PE</span>
+</a>
+
+    
+      <a class="row" href="/2023/01/30/2022%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/" data-group="随笔" >
+  <time datetime="2023-01-30">2023.01.30</time>
+  <strong>2022 年度总结｜从一道没做完的题开始</strong>
+  <span class="label">随笔</span>
+</a>
+
+    
+      <a class="row" href="/2023/01/25/2023%E8%A5%BF%E6%B9%96%E8%AE%BA%E5%89%91%E5%88%9D%E8%B5%9B/" data-group="CTF" >
+  <time datetime="2023-01-25">2023.01.25</time>
+  <strong>2023西湖论剑初赛</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2023/01/22/win32%E7%AC%94%E8%AE%B0/" data-group="笔记" >
+  <time datetime="2023-01-22">2023.01.22</time>
+  <strong>Win32 笔记</strong>
+  <span class="label">win32</span>
+</a>
+
+    
+      <a class="row" href="/2023/01/16/2022KCTF/" data-group="CTF" >
+  <time datetime="2023-01-16">2023.01.16</time>
+  <strong>2022KCTF</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2023/01/10/2023HWS-Winter/" data-group="CTF" >
+  <time datetime="2023-01-10">2023.01.10</time>
+  <strong>2023HWS-Winter</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2022/12/16/2022RCTF/" data-group="CTF" >
+  <time datetime="2022-12-16">2022.12.16</time>
+  <strong>2022RCTF</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2022/10/09/2022%E7%BD%91%E9%BC%8E%E6%9D%AF-re693/" data-group="CTF" >
+  <time datetime="2022-10-09">2022.10.09</time>
+  <strong>2022网鼎杯 re693</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2022/10/09/2022%E7%BE%8E%E5%9B%A2CTF-RE-small/" data-group="CTF" >
+  <time datetime="2022-10-09">2022.10.09</time>
+  <strong>美团CTF RE small</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+      <a class="row" href="/2022/10/09/2022QWB-Re-find-basic/" data-group="CTF" >
+  <time datetime="2022-10-09">2022.10.09</time>
+  <strong>2022QWB Re find basic</strong>
+  <span class="label">CTF</span>
+</a>
+
+    
+  </div>
+  <a class="more" href="/archives/">查看全部文章 <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+</a>
+</section>
+
+</main>
+  <footer class="shell">
+    <span>© 2026 Eutop1a</span>
+    <a href="#top">回到顶部 ↑</a>
   </footer>
+  <dialog id="finder" aria-label="搜索文章" data-src="/search.json" data-root="/">
+    <form method="dialog"><svg class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
 
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script defer src="/js/leancloud.js" ></script>
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
-  </noscript>
+      <input type="search" aria-label="搜索文章" placeholder="搜索标题、标签或正文…" autofocus>
+      <button aria-label="关闭搜索">Esc</button>
+    </form>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
 </body>
 </html>

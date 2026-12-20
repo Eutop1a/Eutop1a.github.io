@@ -1,0 +1,113 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vim 常用命令 · Eutop1a</title>
+  <meta name="description" content="Vim 常用命令 · 记录逆向工程、编程与生活。">
+  <link rel="canonical" href="https://eutop1a.github.io/2024/01/22/vim-command/">
+  <link rel="icon" type="image/svg+xml" href="/cat.svg">
+  <script>try{document.documentElement.dataset.mode=localStorage.getItem('ember-mode')||'light'}catch{}</script>
+  <link rel="stylesheet" href="/ember.css">
+  <script defer src="/ember.js"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body id="top">
+  <header class="shell bar">
+    <a class="brand" href="/"><img src="/cat.svg" alt="" width="35" height="35">Eutop1a</a>
+    <nav id="nav" aria-label="主导航">
+      
+        <a href="/" >首页</a>
+      
+        <a href="/archives/" >归档</a>
+      
+        <a href="/categories/" >分类</a>
+      
+        <a href="/tags/" >标签</a>
+      
+        <a href="/links/" >友链</a>
+      
+        <a href="/about/" >关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button id="search" aria-label="搜索文章" title="搜索文章 (/)"><svg class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
+</button>
+      <button id="mode" aria-label="切换明暗模式"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.8A9 9 0 0 1 10.2 3.2a9 9 0 1 0 10.6 10.6Z"/></svg>
+<svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
+      <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+    </div>
+  </header>
+  <main class="shell"><article>
+  <h1>Vim 常用命令</h1>
+  <div class="meta">
+    <time>2024.01.22</time>
+    <a href="/categories/General-vim-command/">General vim command</a>
+    <a href="/tags/vim-command/"># vim command</a>
+  </div>
+  
+    <details class="outline">
+      <summary>文章目录</summary>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8%E6%96%87%E4%BB%B6%E9%87%8C%E7%A7%BB%E5%8A%A8%E5%92%8C%E7%BC%96%E8%BE%91"><span class="toc-text">在文件里移动和编辑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%89%E6%A0%87%E7%A7%BB%E5%8A%A8%E5%91%BD%E4%BB%A4"><span class="toc-text">光标移动命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BB%9A%E5%B1%8F%E4%B8%8E%E8%B7%B3%E8%BD%AC"><span class="toc-text">滚屏与跳转</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%9C%AC%E6%8F%92%E5%85%A5%E6%93%8D%E4%BD%9C"><span class="toc-text">文本插入操作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%9C%AC%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C"><span class="toc-text">文本删除操作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%9C%AC%E5%A4%8D%E5%88%B6%E3%80%81%E5%89%AA%E5%88%87%E4%B8%8E%E7%B2%98%E8%B4%B4"><span class="toc-text">文本复制、剪切与粘贴</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%9C%AC%E7%9A%84%E4%BF%AE%E6%94%B9%E4%B8%8E%E6%9B%BF%E6%8D%A2"><span class="toc-text">文本的修改与替换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E6%9C%AC%E7%9A%84%E6%9F%A5%E6%89%BE%E4%B8%8E%E6%9B%BF%E6%8D%A2"><span class="toc-text">文本的查找与替换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%92%A4%E9%94%80%E4%BF%AE%E6%94%B9%E3%80%81%E9%87%8D%E5%81%9A%E4%B8%8E%E4%BF%9D%E5%AD%98"><span class="toc-text">撤销修改、重做与保存</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BC%96%E8%BE%91%E5%A4%9A%E4%B8%AA%E6%96%87%E4%BB%B6"><span class="toc-text">编辑多个文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E7%AD%BE%E9%A1%B5%E4%B8%8E%E6%8A%98%E5%8F%A0%E6%A0%8F"><span class="toc-text">标签页与折叠栏</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%9A%E7%AA%97%E5%8F%A3%E6%93%8D%E4%BD%9C"><span class="toc-text">多窗口操作</span></a></li></ol></li></ol>
+    </details>
+  
+  
+  <div class="prose"><p>刚用 Vim 时，最耽误事的是记得有这个命令，手却想不起该按哪几个键。我把笔记按动作分组。找位置先看光标移动，跨屏读文件看滚屏与跳转，准备改字时再翻到插入操作。</p>
+<h2 id="在文件里移动和编辑"><a href="#在文件里移动和编辑" class="headerlink" title="在文件里移动和编辑"></a>在文件里移动和编辑</h2><h3 id="光标移动命令"><a href="#光标移动命令" class="headerlink" title="光标移动命令"></a><strong>光标移动命令</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line">单个字符移动：</span><br><span class="line">h:  向左移动</span><br><span class="line">l:  向右移动</span><br><span class="line">j:  向下移动</span><br><span class="line">k:  向上移动</span><br><span class="line">xh:  向左移动x个字符距离</span><br><span class="line"></span><br><span class="line">单词移动：</span><br><span class="line">w:  将光标移动到下一个单词的开头</span><br><span class="line">b:  将光标移动到前一个单词的开头</span><br><span class="line">e:  将光标移动到下一个单词的词末</span><br><span class="line">E:  移动到单词的结尾(忽略标点符号)</span><br><span class="line">ge:  将光标移动到上一个单词的词末</span><br><span class="line"><span class="number">2</span>w:  指定移动的次数</span><br><span class="line"></span><br><span class="line">行移动：</span><br><span class="line">$:  将光标移动到当前行的行尾</span><br><span class="line"><span class="number">0</span>:  将光标移动到当前行的行首</span><br><span class="line">^:  将光标移动到当前行的第一个非空字符（行首和当前行非空字符不是一个位置）</span><br><span class="line"><span class="number">2</span>|:  移到当前行的第<span class="number">2</span>列</span><br><span class="line">fx:  将光标移动到当前行的第一个字符x上</span><br><span class="line"><span class="number">3f</span>x: 将光标移动到航前行的第<span class="number">3</span>个字符x上</span><br><span class="line">tx:   将光标移动到目标字符x的前一个字符上</span><br><span class="line">fx和tx可以通过;和,进行重复移动，一个是正向重复，一个是反向重复</span><br><span class="line">%:  用于符号间的移动，它会在一对()、[]、&#123;&#125;之间跳跃</span><br><span class="line"></span><br><span class="line">文本块移动：</span><br><span class="line">(：  移到当前句子的开头</span><br><span class="line">):  移到下一个句子的开头</span><br><span class="line">&#123;:  移到当前一段的开头</span><br><span class="line">&#125;:  移到下一段的开头</span><br><span class="line">[[:  移到当前这一节的开头</span><br><span class="line">]]:  移到下一节的开头</span><br><span class="line"></span><br><span class="line">在屏幕中移动</span><br><span class="line">xG:  跳转到指定的第x行，G移动到文件按末尾，``（<span class="number">2</span>次单引号)返回到跳转前的位置</span><br><span class="line">gg:  移动到文件开头</span><br><span class="line">x%:  移动到文件中间，就使用<span class="number">50</span>%</span><br><span class="line">H:  移动到home</span><br><span class="line">M:  移动到屏幕中间</span><br><span class="line">L:  移动到一屏末尾</span><br><span class="line">ctrl+G:  查看当前的位置状态</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="滚屏与跳转"><a href="#滚屏与跳转" class="headerlink" title="滚屏与跳转"></a><strong>滚屏与跳转</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">半屏滚动:  ctrl+u/ctrl+d</span><br><span class="line">全屏滚动:  ctrl+f/ctrl+b</span><br><span class="line"></span><br><span class="line">定位光标的位置</span><br><span class="line">zz:  将光标置于屏幕的中间</span><br><span class="line">zt:  将光标移动到屏幕的顶部</span><br><span class="line">zb:  将光标移动到屏幕的底部</span><br><span class="line"></span><br><span class="line">设置跳转标记</span><br><span class="line">mx,my,mz设置三个位置</span><br><span class="line">`x,`y,`z跳转到设置</span><br></pre></td></tr></table></figure>
+
+<h3 id="文本插入操作"><a href="#文本插入操作" class="headerlink" title="文本插入操作"></a><strong>文本插入操作</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">i:  在当前光标的前面插入字符</span><br><span class="line">a:  在当前光标的后面追加字符</span><br><span class="line">o:  在当前光标的下一行行首插入字符</span><br><span class="line">I:  在一行的开头添加文本</span><br><span class="line">A:  在一行的结尾处添加文本</span><br><span class="line">O:  在光标当前行的上一行插入文本</span><br><span class="line">s:  删除当前光标处的字符并进入到插入模式</span><br><span class="line">S:  删除光标所在处的行，并进入到插入模式</span><br><span class="line">u:  撤销修改</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="文本删除操作"><a href="#文本删除操作" class="headerlink" title="文本删除操作"></a><strong>文本删除操作</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">字符删除</span><br><span class="line">x:  删除当前光标所在处的字符</span><br><span class="line">X:  删除当前光标左边的字符</span><br><span class="line"></span><br><span class="line">单词删除</span><br><span class="line">dw:  删除一个单词(从光标处到空格)</span><br><span class="line">daw:  无论光标在什么位置，删除光标所在的整个单词(包括空白字符)</span><br><span class="line">diw:  删除整个单词文本，但是保留空格字符不删除</span><br><span class="line">d2w:  删除从当前光标开始处的<span class="number">2</span>个单词</span><br><span class="line">d$:  删除从光标到一行末尾的整个文本</span><br><span class="line">d0:  删除从光标到一行开头的所有单词</span><br><span class="line">dl:  删除当前光标处的字符=x</span><br><span class="line">dh:  删除当前光标左边的字符=X</span><br><span class="line"></span><br><span class="line">行删除</span><br><span class="line">dd:  删除当前光标处的一整行=D</span><br><span class="line"><span class="number">5</span>dd:  删除从光标开始处的<span class="number">5</span>行代码</span><br><span class="line">dgg:  删除从光标到文本开头</span><br><span class="line">dG:  删除从光标到文本结尾</span><br><span class="line"></span><br><span class="line">行合并</span><br><span class="line">J:  删除一个分行符，将当前行与下一行合并</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="文本复制、剪切与粘贴"><a href="#文本复制、剪切与粘贴" class="headerlink" title="文本复制、剪切与粘贴"></a><strong>文本复制、剪切与粘贴</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">y:  复制，p:粘贴</span><br><span class="line">yw:  复制一个单词</span><br><span class="line">y2w:  复制<span class="number">2</span>个单词</span><br><span class="line">y$:  复制从当前光标到行结尾的所有单词</span><br><span class="line">y0:  复制从当前光标到行首的所有单词</span><br><span class="line">yy:  复制一整行</span><br><span class="line"><span class="number">2</span>yy:  复制从当前光标所在行开始的<span class="number">2</span>行</span><br><span class="line"></span><br><span class="line">复制文本块</span><br><span class="line">    <span class="number">1.</span>首先进入visual模式：v</span><br><span class="line">    <span class="number">2.</span>移动光标选择文本</span><br><span class="line">    <span class="number">3.</span>复制与粘贴的操作</span><br></pre></td></tr></table></figure>
+
+<h3 id="文本的修改与替换"><a href="#文本的修改与替换" class="headerlink" title="文本的修改与替换"></a><strong>文本的修改与替换</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">cw:  删除从光标处到单词结尾的文本并进入到插入模式</span><br><span class="line">cb:  删除从光标处到单词开头的文本并进入到插入模式</span><br><span class="line">cc:  删除一整行并进入到插入模式</span><br><span class="line">~： 修改光标下字符的大小写</span><br><span class="line">r:  替换当前光标下的字符</span><br><span class="line">R:  进入到替换模式</span><br><span class="line">xp:  交换光标和下一个字符</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="文本的查找与替换"><a href="#文本的查找与替换" class="headerlink" title="文本的查找与替换"></a><strong>文本的查找与替换</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">/<span class="built_in">string</span>   正向查找</span><br><span class="line">?<span class="built_in">string</span>   反向查找</span><br><span class="line"></span><br><span class="line">设置高亮显示</span><br><span class="line">    :<span class="built_in">set</span> hls</span><br><span class="line">    *按键将当前光标处的单词高亮显示，使用n浏览下一个查找高亮的结果</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="撤销修改、重做与保存"><a href="#撤销修改、重做与保存" class="headerlink" title="撤销修改、重做与保存"></a><strong>撤销修改、重做与保存</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">u:  撤销上一步的操作。</span><br><span class="line">Ctrl+r:  将原来的插销重做一遍</span><br><span class="line">:U  恢复一整行原来的面貌（文件打开时的文本状态）</span><br><span class="line">:q  若文件没有修改，直接退出</span><br><span class="line">:q!  文件已经被修改，放弃修改退出</span><br><span class="line">:wq  文件已经被修改，保存修改并退出</span><br><span class="line">:e!  放弃修改，重新回到文件打开时的状态</span><br></pre></td></tr></table></figure>
+
+<h3 id="编辑多个文件"><a href="#编辑多个文件" class="headerlink" title="编辑多个文件"></a><strong>编辑多个文件</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">文件和缓冲区的区别</span><br><span class="line">文件是保存在磁盘上的，而打开的文件的文件是在内存中，在内存中有一个缓冲区，用来存放打开的文件。vim每次打开文件时都会创建一个缓冲区，vim支持打开多个文件</span><br><span class="line">:buffers   查看缓冲区列表==ls</span><br><span class="line">:buffer N  根据缓冲区列表的编号跳转到指定缓冲区</span><br><span class="line">:bnext/bprev  遍历缓冲区列表</span><br><span class="line">:bfirst/blast  分别调到缓冲区列表的开头和结尾</span><br><span class="line">:write   将缓冲区的修改保存到磁盘上</span><br><span class="line">:edit! e!  放弃缓冲区的修改，恢复到文件打开时的状态</span><br><span class="line">:edit file  编辑另一个文件</span><br><span class="line">:wnext   保存当前缓冲区的修改并跳转到缓冲区列表中的下一个文件</span><br><span class="line">:<span class="built_in">set</span> autowrite</span><br></pre></td></tr></table></figure>
+
+<h3 id="标签页与折叠栏"><a href="#标签页与折叠栏" class="headerlink" title="标签页与折叠栏"></a><strong>标签页与折叠栏</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">标签页的新建：tabedit file/tab split</span><br><span class="line">标签页的切换: tabn/tabp</span><br><span class="line">按键：gt/gT</span><br><span class="line">标签页的关闭</span><br><span class="line">    tabclose </span><br><span class="line">关闭当前的标签页: tabonly</span><br><span class="line">创建一个折叠</span><br><span class="line">    zf200G:将光标和<span class="number">200</span>行之间的代码折叠起来</span><br><span class="line">折叠的打开与关闭</span><br><span class="line">    za:  打开和关闭折叠</span><br><span class="line">    zr/zm: 一层一层地打开和关闭折叠</span><br><span class="line">    zR/zM: 分别打开和关闭所有的折叠</span><br><span class="line">折叠键的光标移动</span><br><span class="line">    zj: 跳转到下一个折叠处</span><br><span class="line">    zk: 跳转到上一个折叠处</span><br><span class="line">删除折叠</span><br><span class="line">    zd: 删除光标下的折叠</span><br><span class="line">    zD: 删除光标下的折叠以及嵌套的折叠</span><br><span class="line">    zE: 删除所有的折叠标签</span><br><span class="line">    创建的折叠当退出vim之后就失效了。</span><br></pre></td></tr></table></figure>
+
+<h3 id="多窗口操作"><a href="#多窗口操作" class="headerlink" title="多窗口操作"></a><strong>多窗口操作</strong></h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">分割窗口</span><br><span class="line">    split/vsplit filename</span><br><span class="line">窗口间跳转</span><br><span class="line">    ctrl+w hjkl</span><br><span class="line">    ctrl+w w</span><br><span class="line">移动窗口</span><br><span class="line">    ctrl+w HJKL</span><br><span class="line">调整窗口尺寸</span><br><span class="line">    ctrl+w +/-  调整窗口的高度</span><br><span class="line">    ctrl+w &lt;/&gt;  调整窗口的宽度</span><br><span class="line">    ctrl+w = 所有的窗口设置相同的尺寸</span><br><span class="line">    :resize n将当前窗口尺寸调整为N行</span><br><span class="line">关闭窗口</span><br><span class="line">    close: 关闭一个窗口</span><br><span class="line">    qall: 退出所有窗口</span><br><span class="line">    qall!: 放弃修改，退出所有窗口</span><br><span class="line">    wqall: 保存并退出所有窗口</span><br><span class="line">    wall: 保存所有窗口</span><br></pre></td></tr></table></figure>
+</div>
+  <div class="neighbors">
+    <a href="/2024/01/01/2023%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93/">← 2023 年度总结｜两趟火车，三本书</a>
+    
+  </div>
+  
+    <button id="comments" data-settings="{&#34;appId&#34;:&#34;6pUwop9tNFxd6Q6rYe3f1kQs-MdYXbMMI&#34;,&#34;appKey&#34;:&#34;hDKkIoSEagPcJCUvmd3oI6Sh&#34;,&#34;placeholder&#34;:&#34;说点什么吧&#34;,&#34;avatar&#34;:&#34;retro&#34;,&#34;serverURLs&#34;:&#34;&#34;,&#34;lang&#34;:&#34;zh-CN&#34;,&#34;pageSize&#34;:10}">展开评论 ↓</button>
+    <div id="valine"></div>
+  
+</article>
+</main>
+  <footer class="shell">
+    <span>© 2026 Eutop1a</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+  <dialog id="finder" aria-label="搜索文章" data-src="/search.json" data-root="/">
+    <form method="dialog"><svg class="icon search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg>
+
+      <input type="search" aria-label="搜索文章" placeholder="搜索标题、标签或正文…" autofocus>
+      <button aria-label="关闭搜索">Esc</button>
+    </form>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
